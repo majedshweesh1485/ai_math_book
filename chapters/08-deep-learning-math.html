@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الفصل الثامن | رياضيات التعلم العميق والانتباه</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.body)"
+    ></script>
+
+    <script defer src="../assets/js/theme.js"></script>
+
+    <style>
+      .katex {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .katex-display {
+        direction: ltr;
+        text-align: center;
+        unicode-bidi: isolate;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="chapter-header">
+      <div class="container">
+        <p class="chapter-number">Chapter 08</p>
+        <h1>رياضيات التعلم العميق والانتباه</h1>
+        <p class="chapter-subtitle">Deep Learning & Attention Mathematics</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="chapter-intro">
+        <h2>مقدمة الفصل</h2>
+
+        <p>
+          يعتمد التعلم العميق على مجموعة من المفاهيم الرياضية التي تسمح للشبكات
+          العصبية بتعلم الأنماط والعلاقات المعقدة داخل البيانات.
+        </p>
+
+        <p>
+          من أهم هذه المفاهيم الدوال غير الخطية، ودوال التنشيط، والتحويلات
+          الاحتمالية، وآلية الانتباه (Attention). وتشكل هذه المفاهيم الأساس
+          الرياضي لكثير من النماذج الحديثة، بما فيها نماذج اللغة الكبيرة (LLMs).
+        </p>
+      </section>
+
+      <section>
+        <h2>8.1 الشبكات العصبية من منظور رياضي</h2>
+
+        <p>
+          تتكون الشبكة العصبية من وحدات حسابية تستقبل مدخلات، وتضربها في أوزان،
+          ثم تضيف انحيازًا (Bias)، وتطبق دالة تنشيط.
+        </p>
+
+        <h3>النموذج الأساسي للعصبون</h3>
+
+        <div class="math-block">\[ z = \sum_{i=1}^{n} w_i x_i + b \]</div>
+
+        <p>حيث:</p>
+
+        <ul>
+          <li>\(x_i\): المدخلات.</li>
+          <li>\(w_i\): الأوزان.</li>
+          <li>\(b\): الانحياز.</li>
+          <li>\(z\): القيمة قبل تطبيق دالة التنشيط.</li>
+        </ul>
+
+        <p>بعد ذلك نحسب الخرج:</p>
+
+        <div class="math-block">\[ a = f(z) \]</div>
+
+        <p>حيث \(f\) هي دالة التنشيط، و\(a\) هو خرج العصبون.</p>
+
+        <h3>مثال محلول</h3>
+
+        <p>لدينا:</p>
+
+        <div class="math-block">
+          \[ x_1=2,\quad x_2=3 \] \[ w_1=0.5,\quad w_2=0.2,\quad b=1 \]
+        </div>
+
+        <p>نحسب القيمة قبل التنشيط:</p>
+
+        <div class="math-block">
+          \[ z=(0.5\times2)+(0.2\times3)+1 \] \[ z=1+0.6+1=2.6 \]
+        </div>
+
+        <p>
+          بعد ذلك نمرر القيمة \(2.6\) إلى دالة التنشيط للحصول على الخرج النهائي.
+        </p>
+      </section>
+
+      <section>
+        <h2>8.2 دالة Sigmoid</h2>
+
+        <p>
+          تحول دالة Sigmoid أي قيمة حقيقية إلى قيمة تقع بين صفر وواحد. ولذلك
+          تستخدم في بعض تطبيقات التصنيف الثنائي لإنتاج احتمال للفئة الإيجابية.
+        </p>
+
+        <div class="math-block">\[ \sigma(x)=\frac{1}{1+e^{-x}} \]</div>
+
+        <h3>خصائص الدالة</h3>
+
+        <ul>
+          <li>مدى الدالة يقع بين 0 و1.</li>
+          <li>قيمة الدالة عند الصفر تساوي 0.5.</li>
+          <li>تقترب من الصفر عندما تتجه المدخلات إلى سالب ما لا نهاية.</li>
+          <li>تقترب من الواحد عندما تتجه المدخلات إلى موجب ما لا نهاية.</li>
+        </ul>
+
+        <h3>مثال محلول</h3>
+
+        <p>إذا كانت قيمة المدخل:</p>
+
+        <div class="math-block">
+          \[ x=0 \] \[ \sigma(0)=\frac{1}{1+e^0} =\frac{1}{2}=0.5 \]
+        </div>
+
+        <p>وإذا كانت القيمة \(x=2\):</p>
+
+        <div class="math-block">
+          \[ \sigma(2)=\frac{1}{1+e^{-2}} \approx 0.8808 \]
+        </div>
+
+        <h3>مشتقة Sigmoid</h3>
+
+        <div class="math-block">\[ \sigma'(x)=\sigma(x)(1-\sigma(x)) \]</div>
+
+        <p>
+          عندما تكون المدخلات كبيرة جدًا أو صغيرة جدًا، تصبح المشتقة قريبة من
+          الصفر، مما قد يؤدي إلى مشكلة تلاشي التدرج (Vanishing Gradient).
+        </p>
+      </section>
+
+      <section>
+        <h2>8.3 دالة Tanh</h2>
+
+        <p>
+          دالة Hyperbolic Tangent تحول المدخلات إلى نطاق من سالب واحد إلى موجب
+          واحد.
+        </p>
+
+        <div class="math-block">
+          \[ \tanh(x)= \frac{e^x-e^{-x}}{e^x+e^{-x}} \]
+        </div>
+
+        <h3>خصائص الدالة</h3>
+
+        <ul>
+          <li>مدى الدالة من -1 إلى 1.</li>
+          <li>الدالة متناظرة حول نقطة الأصل.</li>
+          <li>قيمة الدالة عند الصفر تساوي صفرًا.</li>
+          <li>قد تعاني من تلاشي التدرج عند تشبع القيم.</li>
+        </ul>
+
+        <h3>مشتقة Tanh</h3>
+
+        <div class="math-block">\[ \frac{d}{dx}\tanh(x)=1-\tanh^2(x) \]</div>
+
+        <h3>مثال</h3>
+
+        <div class="math-block">\[ \tanh(0)=0 \]</div>
+
+        <p>
+          تكون Tanh مفيدة عندما نحتاج إلى خرج متمركز حول الصفر، لكنها قد تعاني
+          أيضًا من مشكلة تلاشي التدرج.
+        </p>
+      </section>
+
+      <section>
+        <h2>8.4 دالة ReLU</h2>
+
+        <p>
+          تعد ReLU من أكثر دوال التنشيط استخدامًا في الشبكات العصبية، بسبب
+          بساطتها الحسابية وقدرتها على إدخال اللاخطية.
+        </p>
+
+        <div class="math-block">\[ ReLU(x)=\max(0,x) \]</div>
+
+        <h3>أمثلة</h3>
+
+        <div class="math-block">
+          \[ ReLU(-3)=0 \] \[ ReLU(0)=0 \] \[ ReLU(5)=5 \]
+        </div>
+
+        <h3>المشتقة</h3>
+
+        <div class="math-block">
+          \[ ReLU'(x)= \begin{cases} 0 & x<0\\ 1 & x>0 \end{cases} \]
+        </div>
+
+        <p>
+          عند \(x=0\) لا تكون ReLU قابلة للاشتقاق بالمعنى التقليدي، وتستخدم
+          التطبيقات العملية عادة قيمة مشتقة فرعية محددة.
+        </p>
+
+        <h3>المميزات والقيود</h3>
+
+        <ul>
+          <li>سهلة وسريعة الحساب.</li>
+          <li>لا تتشبع في الجانب الموجب.</li>
+          <li>
+            قد تنتج أوزانًا لا تتعلم لبعض الوحدات إذا بقيت مدخلاتها سالبة، وتعرف
+            هذه المشكلة باسم Dying ReLU.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8.5 دوال تنشيط أخرى (Nonlinear Activation Functions)</h2>
+
+        <h3>1. Leaky ReLU</h3>
+
+        <p>
+          تسمح بمرور جزء صغير من المدخلات السالبة بدل تحويلها جميعًا إلى صفر.
+        </p>
+
+        <div class="math-block">
+          \[ f(x)= \begin{cases} x & x>0\\ \alpha x & x\leq0 \end{cases} \]
+        </div>
+
+        <p>
+          حيث \(\alpha\) معامل صغير موجب، مثل 0.01 في أحد الاختيارات الشائعة.
+        </p>
+
+        <h3>2. ELU</h3>
+
+        <p>
+          تستخدم دالة ELU علاقة أسية للمدخلات السالبة، بينما تبقي المدخلات
+          الموجبة كما هي.
+        </p>
+
+        <div class="math-block">
+          \[ ELU(x)= \begin{cases} x & x>0\\ \alpha(e^x-1) & x\leq0 \end{cases}
+          \]
+        </div>
+
+        <h3>3. GELU</h3>
+
+        <p>
+          تستخدم GELU في عدد من معماريات المحولات (Transformers)، وتعتمد على
+          توزيع Gaussian التراكمي.
+        </p>
+
+        <div class="math-block">\[ GELU(x)=x\Phi(x) \]</div>
+
+        <p>حيث \(\Phi(x)\) هي دالة التوزيع التراكمي للتوزيع الطبيعي القياسي.</p>
+
+        <h3>مقارنة مختصرة</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الدالة</th>
+              <th>الخصائص الأساسية</th>
+              <th>الاستخدام الشائع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sigmoid</td>
+              <td>الخرج بين 0 و1</td>
+              <td>التصنيف الثنائي</td>
+            </tr>
+            <tr>
+              <td>Tanh</td>
+              <td>الخرج بين -1 و1</td>
+              <td>بعض الشبكات المتكررة</td>
+            </tr>
+            <tr>
+              <td>ReLU</td>
+              <td>تصفير القيم السالبة</td>
+              <td>الشبكات العميقة</td>
+            </tr>
+            <tr>
+              <td>Leaky ReLU</td>
+              <td>ميل صغير للقيم السالبة</td>
+              <td>معالجة Dying ReLU</td>
+            </tr>
+            <tr>
+              <td>GELU</td>
+              <td>تنشيط ناعم يعتمد على Gaussian CDF</td>
+              <td>معماريات Transformers</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>8.6 دالة Softmax</h2>
+
+        <p>
+          تحول Softmax مجموعة من القيم الرقمية (Logits) إلى توزيع احتمالي، بحيث
+          تكون جميع القيم بين صفر وواحد، ويكون مجموعها مساويًا لواحد.
+        </p>
+
+        <div class="math-block">
+          \[ Softmax(z_i)= \frac{e^{z_i}} {\sum_{j=1}^{K}e^{z_j}} \]
+        </div>
+
+        <p>حيث \(K\) عدد الفئات.</p>
+
+        <h3>مثال محلول</h3>
+
+        <p>لدينا ثلاث قيم:</p>
+
+        <div class="math-block">\[ z=[1,2,3] \]</div>
+
+        <p>نحسب القيم الأسية:</p>
+
+        <div class="math-block">
+          \[ e^1\approx2.718 \] \[ e^2\approx7.389 \] \[ e^3\approx20.086 \]
+        </div>
+
+        <p>مجموع القيم:</p>
+
+        <div class="math-block">\[ S=2.718+7.389+20.086 =30.193 \]</div>
+
+        <p>الاحتمالات الناتجة تقريبًا:</p>
+
+        <div class="math-block">
+          \[ Softmax(z)\approx [0.090,\ 0.245,\ 0.665] \]
+        </div>
+
+        <p>
+          مجموع الاحتمالات يساوي تقريبًا واحدًا، وتكون الفئة الثالثة صاحبة
+          الاحتمال الأعلى.
+        </p>
+
+        <h3>Softmax Stability</h3>
+
+        <p>
+          قد تسبب القيم الكبيرة جدًا مشكلة في الحسابات الرقمية عند استخدام
+          الدالة الأسية.
+        </p>
+
+        <p>
+          يمكن استخدام صيغة مستقرة عدديًا بطرح أكبر قيمة من جميع المدخلات قبل
+          حساب الأسس.
+        </p>
+
+        <div class="math-block">
+          \[ Softmax(z_i)= \frac{e^{z_i-\max(z)}}
+          {\sum_{j=1}^{K}e^{z_j-\max(z)}} \]
+        </div>
+
+        <p>
+          لا تغير هذه العملية الاحتمالات الناتجة رياضيًا، لكنها تساعد على تقليل
+          مخاطر Overflow.
+        </p>
+      </section>
+
+      <section>
+        <h2>8.7 مقدمة إلى آلية الانتباه (Attention)</h2>
+
+        <p>
+          تسمح آلية الانتباه للنموذج بتحديد أهمية أجزاء مختلفة من المدخلات عند
+          معالجة جزء معين من التسلسل.
+        </p>
+
+        <p>
+          في نماذج اللغة، يمكن للكلمة أن تستفيد من معلومات كلمات أخرى في الجملة،
+          حتى لو كانت بعيدة عنها في التسلسل.
+        </p>
+
+        <p>تعتمد آلية الانتباه على ثلاثة تمثيلات رئيسية:</p>
+
+        <ul>
+          <li><strong>Query (Q):</strong> يمثل ما يبحث عنه العنصر الحالي.</li>
+          <li>
+            <strong>Key (K):</strong> يمثل المعلومات المستخدمة لمقارنة العناصر.
+          </li>
+          <li>
+            <strong>Value (V):</strong> يمثل المعلومات التي يتم تجميعها وفقًا
+            لأوزان الانتباه.
+          </li>
+        </ul>
+
+        <h3>الفكرة الرياضية</h3>
+
+        <p>
+          تتم مقارنة Query مع Keys باستخدام الضرب النقطي، ثم تحويل نتائج
+          المقارنة إلى أوزان احتمالية بواسطة Softmax.
+        </p>
+
+        <p>تستخدم هذه الأوزان لتحديد مقدار مساهمة كل Value في الخرج النهائي.</p>
+      </section>
+
+      <section>
+        <h2>8.8 Scaled Dot-Product Attention</h2>
+
+        <p>
+          تعد هذه الصيغة الأساسية لآلية الانتباه المستخدمة في معمارية
+          Transformer.
+        </p>
+
+        <div class="math-block">
+          \[ Attention(Q,K,V)= Softmax\left( \frac{QK^T}{\sqrt{d_k}} \right)V \]
+        </div>
+
+        <p>حيث:</p>
+
+        <ul>
+          <li>\(Q\): مصفوفة Query.</li>
+          <li>\(K\): مصفوفة Key.</li>
+          <li>\(V\): مصفوفة Value.</li>
+          <li>\(K^T\): النقل المصفوفي لمصفوفة Key.</li>
+          <li>\(d_k\): عدد أبعاد Key.</li>
+        </ul>
+
+        <h3>لماذا نقسم على الجذر التربيعي لـ \(d_k\)؟</h3>
+
+        <p>
+          عند زيادة عدد الأبعاد، قد تصبح نتائج الضرب النقطي كبيرة نسبيًا. وقد
+          يؤدي ذلك إلى جعل Softmax شديدة التركيز، وبالتالي تصبح التدرجات صغيرة
+          في بعض الحالات.
+        </p>
+
+        <p>
+          يساعد القسمة على \(\sqrt{d_k}\) على ضبط مقياس القيم قبل تطبيق Softmax.
+        </p>
+
+        <h3>مثال مبسط</h3>
+
+        <p>نفترض وجود Query وKey بالشكل التالي:</p>
+
+        <div class="math-block">
+          \[ Q=[1,0] \] \[ K_1=[1,0],\quad K_2=[0,1] \]
+        </div>
+
+        <p>نحسب الضرب النقطي لكل Key مع Query:</p>
+
+        <div class="math-block">\[ QK_1^T=1 \] \[ QK_2^T=0 \]</div>
+
+        <p>وبما أن \(d_k=2\)، تصبح الدرجات بعد التحجيم:</p>
+
+        <div class="math-block">
+          \[ Scores= \left[ \frac{1}{\sqrt{2}}, \frac{0}{\sqrt{2}} \right] \]
+        </div>
+
+        <div class="math-block">\[ Scores\approx[0.707,0] \]</div>
+
+        <p>بعد تطبيق Softmax نحصل تقريبًا على:</p>
+
+        <div class="math-block">\[ Weights\approx[0.670,0.330] \]</div>
+
+        <p>إذا كانت قيم Value هي:</p>
+
+        <div class="math-block">\[ V_1=[2,1] \] \[ V_2=[0,3] \]</div>
+
+        <p>يكون الخرج الموزون:</p>
+
+        <div class="math-block">
+          \[ Output=0.670V_1+0.330V_2 \] \[ Output\approx[1.34,1.66] \]
+        </div>
+
+        <p>
+          يوضح المثال كيف تحدد أوزان الانتباه مقدار مساهمة كل Value في التمثيل
+          الناتج.
+        </p>
+      </section>
+
+      <section>
+        <h2>8.9 Multi-Head Attention</h2>
+
+        <p>
+          تستخدم Multi-Head Attention عدة رؤوس انتباه بالتوازي، بحيث يستطيع كل
+          رأس تعلم علاقات أو أنماط مختلفة بين عناصر التسلسل.
+        </p>
+
+        <p>يحسب كل رأس Attention باستخدام إسقاطات مستقلة للمصفوفات Q وK وV.</p>
+
+        <div class="math-block">
+          \[ head_i = Attention(QW_i^Q,KW_i^K,VW_i^V) \]
+        </div>
+
+        <p>
+          بعد حساب الرؤوس، يتم دمج نتائجها باستخدام Concatenation، ثم تمريرها
+          عبر مصفوفة أوزان نهائية.
+        </p>
+
+        <div class="math-block">
+          \[ MultiHead(Q,K,V)= Concat(head_1,\ldots,head_h)W^O \]
+        </div>
+
+        <p>حيث:</p>
+
+        <ul>
+          <li>\(h\): عدد رؤوس الانتباه.</li>
+          <li>\(W_i^Q\): أوزان الإسقاط الخاصة بـ Query.</li>
+          <li>\(W_i^K\): أوزان الإسقاط الخاصة بـ Key.</li>
+          <li>\(W_i^V\): أوزان الإسقاط الخاصة بـ Value.</li>
+          <li>\(W^O\): أوزان الإسقاط النهائية.</li>
+        </ul>
+
+        <p>يسمح هذا التصميم بتعلم أكثر من نوع من العلاقات في الطبقة نفسها.</p>
+      </section>
+
+      <section>
+        <h2>8.10 Causal Attention Mask</h2>
+
+        <p>
+          في نماذج اللغة التوليدية، يجب منع النموذج من الاطلاع على الرموز
+          المستقبلية عند التنبؤ بالرمز الحالي.
+        </p>
+
+        <p>
+          تستخدم Causal Mask لإخفاء درجات الانتباه التي تشير إلى مواقع مستقبلية.
+        </p>
+
+        <p>
+          يتم ذلك عادة بإضافة قيمة سالبة كبيرة جدًا إلى الدرجات المحظورة قبل
+          تطبيق Softmax، بحيث تصبح احتمالاتها قريبة من الصفر.
+        </p>
+
+        <p>
+          يسمح هذا الأسلوب للنموذج باستخدام المعلومات السابقة والحالية فقط عند
+          التنبؤ بالرمز التالي.
+        </p>
+      </section>
+
+      <section class="chapter-summary">
+        <h2>ملخص الفصل</h2>
+
+        <ul>
+          <li>العصبون يحسب مجموع المدخلات الموزونة والانحياز.</li>
+          <li>دوال التنشيط تضيف اللاخطية إلى الشبكات العصبية.</li>
+          <li>Sigmoid تنتج قيمًا بين صفر وواحد.</li>
+          <li>Tanh تنتج قيمًا بين سالب واحد وموجب واحد.</li>
+          <li>ReLU تصفر القيم السالبة وتحافظ على القيم الموجبة.</li>
+          <li>
+            GELU وLeaky ReLU من دوال التنشيط المستخدمة في الشبكات الحديثة.
+          </li>
+          <li>Softmax تحول Logits إلى توزيع احتمالي.</li>
+          <li>الطرح من أكبر Logit يجعل حساب Softmax أكثر استقرارًا عدديًا.</li>
+          <li>Attention تعتمد على Query وKey وValue.</li>
+          <li>Scaled Dot-Product Attention تستخدم الضرب النقطي وSoftmax.</li>
+          <li>Multi-Head Attention تسمح بتعلم علاقات متعددة بالتوازي.</li>
+          <li>
+            Causal Mask تمنع الاطلاع على الرموز المستقبلية في التوليد الذاتي.
+          </li>
+        </ul>
+      </section>
+
+      <nav class="chapter-navigation">
+        <a href="07-evaluation.html" class="prev-chapter">
+          الفصل السابق: القياس والتقييم
+        </a>
+
+        <a href="../index.html" class="next-chapter">
+          العودة إلى فهرس الكتاب
+        </a>
+      </nav>
+    </main>
+
+    <footer class="chapter-footer">
+      <div class="container">
+        <p>AI Mathematics Book | Chapter 08</p>
+      </div>
+    </footer>
+  </body>
+</html>

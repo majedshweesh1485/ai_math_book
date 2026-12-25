@@ -1,2 +1,14 @@
-# ai_math_book
-A structured educational book covering the mathematical foundations of AI and Machine Learning, including linear algebra, calculus, probability, statistics, and optimization, with clear explanations, practical examples, and mathematical equations.
+'''
+المرحلة العمل
+1 الهيكل العام + الفهرس + CSS + Theme
+2 إنشاء الفصل الأول بالكامل
+3 إنشاء الفصل الثاني
+4 إنشاء الفصل الثالث
+5 إنشاء الفصل الرابع
+6 إنشاء الفصل الخامس
+7 إنشاء الفصل السادس
+8 إنشاء الفصل السابع
+9 إنشاء الفصل الثامن
+10 إضافة الملاحق ومراجعة الروابط والطباعة PDF
+
+'''

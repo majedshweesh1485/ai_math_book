@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>مرجع المعادلات الأساسية | AI Mathematics Book</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      onload="
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+          ],
+        })
+      "
+    ></script>
+
+    <script defer src="../assets/js/theme.js"></script>
+
+    <style>
+      .katex {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .katex-display {
+        direction: ltr;
+        text-align: center;
+        unicode-bidi: isolate;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <a href="../index.html">الرئيسية</a>
+        <span>/</span>
+        <span>الملاحق</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="chapter-header">
+        <h1>مرجع المعادلات الأساسية</h1>
+        <p>Essential Mathematical Formula Reference</p>
+        <p>
+          مجموعة منظمة من المعادلات الأساسية في الجبر الخطي، والتفاضل والتكامل،
+          والاحتمالات، والإحصاء، والتحسين، والتعلم الآلي.
+        </p>
+      </section>
+
+      <!-- 1. Vectors -->
+
+      <section>
+        <h2>1. المتجهات والهندسة — Vectors and Geometry</h2>
+
+        <h3>1.1 Vector Norm — طول المتجه</h3>
+
+        <p>المعيار الإقليدي (L2 Norm):</p>
+
+        \[ \|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^{n}x_i^2} \]
+
+        <p>معيار L1:</p>
+
+        \[ \|\mathbf{x}\|_1 = \sum_{i=1}^{n}|x_i| \]
+
+        <h3>1.2 Dot Product — الضرب النقطي</h3>
+
+        \[ \mathbf{a}\cdot\mathbf{b} = \sum_{i=1}^{n}a_i b_i \]
+
+        <h3>1.3 Vector Projection — إسقاط متجه</h3>
+
+        <p>إسقاط المتجه \(\mathbf{a}\) على المتجه غير الصفري \(\mathbf{b}\):</p>
+
+        \[ \operatorname{proj}_{\mathbf{b}}(\mathbf{a}) =
+        \frac{\mathbf{a}\cdot\mathbf{b}} {\|\mathbf{b}\|_2^2}\mathbf{b} \]
+
+        <h3>1.4 Cosine Similarity — التشابه الكوسيني</h3>
+
+        \[ \operatorname{cosine}(A,B) = \frac{A\cdot B} {\|A\|_2\|B\|_2} \]
+
+        <p>
+          يشترط أن يكون كلا المتجهين غير صفريين. تُستخدم هذه المعادلة لقياس
+          التشابه في الاتجاه.
+        </p>
+      </section>
+
+      <!-- 2. Matrices -->
+
+      <section>
+        <h2>2. المصفوفات والموترات — Matrices and Tensors</h2>
+
+        <h3>2.1 Matrix Multiplication — ضرب المصفوفات</h3>
+
+        \[ C=AB \] \[ c_{ij} = \sum_{k=1}^{n}a_{ik}b_{kj} \]
+
+        <h3>2.2 Transpose — المنقول</h3>
+
+        \[ (A^T)_{ij}=A_{ji} \]
+
+        <h3>2.3 Determinant — المحدد</h3>
+
+        <p>لمصفوفة من الرتبة الثانية:</p>
+
+        \[ A= \begin{bmatrix} a & b\\ c & d \end{bmatrix} \] \[ \det(A)=ad-bc \]
+
+        <h3>2.4 Matrix Inverse — معكوس المصفوفة</h3>
+
+        \[ AA^{-1}=A^{-1}A=I \]
+
+        <p>يوجد المعكوس للمصفوفة المربعة عندما يكون محددها غير صفري.</p>
+
+        \[ \det(A)\neq 0 \]
+
+        <h3>2.5 Eigenvalue Relation — علاقة القيمة والمتجه الذاتي</h3>
+
+        \[ A\mathbf{v}=\lambda\mathbf{v} \]
+
+        <p>حيث \(\mathbf{v}\) متجه ذاتي غير صفري و\(\lambda\) قيمة ذاتية.</p>
+
+        <h3>2.6 Singular Value Decomposition — تحليل SVD</h3>
+
+        \[ A=U\Sigma V^T \]
+
+        <p>
+          حيث تمثل \(U\) و\(V\) مصفوفتين متعامدتين، وتمثل \(\Sigma\) مصفوفة
+          القيم المفردة.
+        </p>
+      </section>
+
+      <!-- 3. Calculus -->
+
+      <section>
+        <h2>3. التفاضل والتكامل — Calculus</h2>
+
+        <h3>3.1 Derivative — المشتقة</h3>
+
+        \[ f'(x) = \lim_{h\to 0} \frac{f(x+h)-f(x)}{h} \]
+
+        <h3>3.2 Power Rule — قاعدة القوة</h3>
+
+        \[ \frac{d}{dx}x^n=nx^{n-1} \]
+
+        <h3>3.3 Chain Rule — قاعدة السلسلة</h3>
+
+        \[ \frac{d}{dx}f(g(x)) = f'(g(x))g'(x) \]
+
+        <h3>3.4 Gradient — التدرج</h3>
+
+        \[ \nabla f = \begin{bmatrix} \frac{\partial f}{\partial x_1}\\
+        \frac{\partial f}{\partial x_2}\\ \vdots\\ \frac{\partial f}{\partial
+        x_n} \end{bmatrix} \]
+
+        <h3>3.5 Jacobian Matrix — مصفوفة جاكوبي</h3>
+
+        <p>لدالة متجهية \(F:\mathbb{R}^n\to\mathbb{R}^m\):</p>
+
+        \[ J_{ij} = \frac{\partial F_i}{\partial x_j} \]
+
+        <h3>3.6 Hessian Matrix — مصفوفة هيسيان</h3>
+
+        \[ H_{ij} = \frac{\partial^2 f} {\partial x_i\partial x_j} \]
+
+        <h3>3.7 Definite Integral — التكامل المحدد</h3>
+
+        \[ \int_a^b f(x)\,dx \]
+
+        <p>التكامل غير المحدد:</p>
+
+        \[ \int f(x)\,dx=F(x)+C \]
+
+        <p>حيث \(F'(x)=f(x)\)، و\(C\) ثابت التكامل.</p>
+      </section>
+
+      <!-- 4. Probability -->
+
+      <section>
+        <h2>
+          4. الاحتمالات ونظرية المعلومات — Probability and Information Theory
+        </h2>
+
+        <h3>4.1 Conditional Probability — الاحتمال الشرطي</h3>
+
+        \[ P(A|B) = \frac{P(A\cap B)}{P(B)} \]
+
+        <p>بشرط أن \(P(B)>0\).</p>
+
+        <h3>4.2 Bayes' Theorem — نظرية بايز</h3>
+
+        \[ P(A|B) = \frac{P(B|A)P(A)}{P(B)} \]
+
+        <h3>4.3 Expected Value — القيمة المتوقعة</h3>
+
+        <p>للمتغير العشوائي المتقطع:</p>
+
+        \[ E[X] = \sum_x xP(X=x) \]
+
+        <h3>4.4 Variance — التباين</h3>
+
+        \[ Var(X) = E[(X-E[X])^2] \] \[ Var(X)=E[X^2]-(E[X])^2 \]
+
+        <h3>4.5 Covariance — التغاير</h3>
+
+        \[ Cov(X,Y) = E[(X-E[X])(Y-E[Y])] \]
+
+        <h3>4.6 Entropy — الإنتروبيا</h3>
+
+        \[ H(X) = -\sum_x P(x)\log P(x) \]
+
+        <h3>4.7 Cross-Entropy — الانتروبيا المتقاطعة</h3>
+
+        \[ H(P,Q) = -\sum_x P(x)\log Q(x) \]
+
+        <h3>4.8 Kullback-Leibler Divergence</h3>
+
+        \[ D_{KL}(P\|Q) = \sum_x P(x) \log\frac{P(x)}{Q(x)} \]
+
+        <p>
+          ملاحظة: KL Divergence غير متماثلة، ولا تحقق جميع خصائص المسافة
+          الرياضية.
+        </p>
+
+        <h3>4.9 Mutual Information — المعلومات المتبادلة</h3>
+
+        \[ I(X;Y) = \sum_{x,y}P(x,y) \log \frac{P(x,y)}{P(x)P(y)} \]
+      </section>
+
+      <!-- 5. Statistics -->
+
+      <section>
+        <h2>5. الإحصاء — Statistics</h2>
+
+        <h3>5.1 Arithmetic Mean — المتوسط الحسابي</h3>
+
+        \[ \bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i \]
+
+        <h3>5.2 Population Variance — تباين المجتمع</h3>
+
+        \[ \sigma^2 = \frac{1}{N} \sum_{i=1}^{N}(x_i-\mu)^2 \]
+
+        <h3>5.3 Sample Variance — تباين العينة</h3>
+
+        \[ s^2 = \frac{1}{n-1} \sum_{i=1}^{n}(x_i-\bar{x})^2 \]
+
+        <h3>5.4 Standard Deviation — الانحراف المعياري</h3>
+
+        \[ \sigma=\sqrt{\sigma^2} \]
+
+        <h3>5.5 Z-Score — الدرجة المعيارية</h3>
+
+        \[ z=\frac{x-\mu}{\sigma} \]
+
+        <p>حيث \(\sigma>0\).</p>
+
+        <h3>5.6 Confidence Interval — فترة الثقة</h3>
+
+        <p>
+          فترة ثقة لمتوسط المجتمع عندما يكون الانحراف المعياري للمجتمع معلومًا:
+        </p>
+
+        \[ \bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \]
+
+        <p>
+          وعندما يكون الانحراف المعياري للمجتمع غير معلوم، يمكن استخدام توزيع t
+          في الظروف المناسبة:
+        </p>
+
+        \[ \bar{x} \pm t_{\alpha/2,n-1} \frac{s}{\sqrt{n}} \]
+
+        <p>
+          تعتمد صلاحية هذه الصيغ على افتراضات المعاينة وتوزيع البيانات أو حجم
+          العينة.
+        </p>
+
+        <h3>5.7 Maximum Likelihood Estimation — تقدير الاحتمالية العظمى</h3>
+
+        \[ \hat{\theta}_{MLE} = \arg\max_{\theta}L(\theta) \]
+
+        <p>وغالبًا يتم تعظيم Log-Likelihood:</p>
+
+        \[ \hat{\theta}_{MLE} = \arg\max_{\theta} \sum_{i=1}^{n}\log
+        p(x_i|\theta) \]
+      </section>
+
+      <!-- 6. Optimization -->
+
+      <section>
+        <h2>6. التحسين — Optimization</h2>
+
+        <h3>6.1 Gradient Descent — الانحدار التدرجي</h3>
+
+        \[ \theta_{t+1} = \theta_t-\eta\nabla L(\theta_t) \]
+
+        <h3>6.2 Stochastic Gradient Descent — الانحدار التدرجي العشوائي</h3>
+
+        \[ \theta_{t+1} = \theta_t-\eta g_t \]
+
+        <p>
+          حيث \(g_t\) تقدير للتدرج محسوب باستخدام عينة أو مجموعة مصغرة من
+          البيانات.
+        </p>
+
+        <h3>6.3 Momentum — الزخم</h3>
+
+        \[ v_t=\beta v_{t-1}+\nabla L(\theta_t) \] \[ \theta_{t+1}=\theta_t-\eta
+        v_t \]
+
+        <h3>6.4 Adam Optimizer</h3>
+
+        \[ m_t=\beta_1m_{t-1}+(1-\beta_1)g_t \] \[
+        v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2 \]
+
+        <p>تصحيح الانحياز:</p>
+
+        \[ \hat{m}_t=\frac{m_t}{1-\beta_1^t} \] \[
+        \hat{v}_t=\frac{v_t}{1-\beta_2^t} \]
+
+        <p>تحديث المعاملات:</p>
+
+        \[ \theta_{t+1} = \theta_t - \eta \frac{\hat{m}_t}
+        {\sqrt{\hat{v}_t}+\epsilon} \]
+
+        <h3>6.5 L1 Regularization</h3>
+
+        \[ L_{total} = L_{original} + \lambda\sum_i|\theta_i| \]
+
+        <h3>6.6 L2 Regularization</h3>
+
+        \[ L_{total} = L_{original} + \lambda\sum_i\theta_i^2 \]
+
+        <h3>6.7 Lagrange Multipliers — مضاعفات لاغرانج</h3>
+
+        <p>لدالة هدف مع قيد مساواة \(g(x)=0\):</p>
+
+        \[ \mathcal{L}(x,\lambda) = f(x)+\lambda g(x) \]
+
+        <p>
+          عند البحث عن نقطة تحقق شروط الأمثلية، يتم حل معادلات المشتقات المناسبة
+          مع القيد.
+        </p>
+      </section>
+
+      <!-- 7. Evaluation -->
+
+      <section>
+        <h2>7. القياس والتقييم — Evaluation Metrics</h2>
+
+        <h3>7.1 Mean Absolute Error — MAE</h3>
+
+        \[ MAE = \frac{1}{n} \sum_{i=1}^{n}|y_i-\hat{y}_i| \]
+
+        <h3>7.2 Mean Squared Error — MSE</h3>
+
+        \[ MSE = \frac{1}{n} \sum_{i=1}^{n}(y_i-\hat{y}_i)^2 \]
+
+        <h3>7.3 Root Mean Squared Error — RMSE</h3>
+
+        \[ RMSE=\sqrt{MSE} \]
+
+        <h3>7.4 Coefficient of Determination — R²</h3>
+
+        \[ R^2 = 1- \frac{ \sum_{i=1}^{n}(y_i-\hat{y}_i)^2 }{
+        \sum_{i=1}^{n}(y_i-\bar{y})^2 } \]
+
+        <p>
+          قد تكون قيمة \(R^2\) سالبة على بيانات الاختبار، عندما يكون أداء
+          النموذج أسوأ من التنبؤ بمتوسط القيم الحقيقية.
+        </p>
+
+        <h3>7.5 Accuracy — الدقة العامة للتصنيف</h3>
+
+        \[ Accuracy = \frac{TP+TN}{TP+TN+FP+FN} \]
+
+        <h3>7.6 Precision — الإحكام</h3>
+
+        \[ Precision = \frac{TP}{TP+FP} \]
+
+        <h3>7.7 Recall — الاستدعاء</h3>
+
+        \[ Recall = \frac{TP}{TP+FN} \]
+
+        <h3>7.8 Specificity — النوعية</h3>
+
+        \[ Specificity = \frac{TN}{TN+FP} \]
+
+        <h3>7.9 F1-Score</h3>
+
+        \[ F1 = 2 \frac{Precision\times Recall} {Precision+Recall} \]
+
+        <h3>7.10 Binary Log Loss</h3>
+
+        \[ LogLoss = -\frac{1}{n} \sum_{i=1}^{n} \left[ y_i\log(p_i)
+        +(1-y_i)\log(1-p_i) \right] \]
+
+        <h3>7.11 Perplexity — الحيرة</h3>
+
+        <p>عندما تكون الإنتروبيا محسوبة باستخدام اللوغاريتم الطبيعي:</p>
+
+        \[ PP=e^H \]
+
+        <p>وعندما تكون محسوبة باستخدام اللوغاريتم للأساس 2:</p>
+
+        \[ PP=2^H \]
+
+        <p>
+          حيث \(H\) تمثل متوسط الإنتروبيا أو متوسط Negative Log-Likelihood وفق
+          سياق الحساب.
+        </p>
+
+        <p>الرموز المستخدمة في مقاييس التصنيف:</p>
+
+        <ul>
+          <li>TP: Positive cases predicted correctly.</li>
+          <li>TN: Negative cases predicted correctly.</li>
+          <li>FP: Negative cases predicted as positive.</li>
+          <li>FN: Positive cases predicted as negative.</li>
+        </ul>
+
+        <p>
+          يجب أن يكون المقام غير صفري عند حساب المقاييس التي تحتوي على قسمة.
+        </p>
+      </section>
+
+      <!-- 8. Deep Learning -->
+
+      <section>
+        <h2>8. التعلم العميق والانتباه — Deep Learning and Attention</h2>
+
+        <h3>8.1 Artificial Neuron — العصبون الاصطناعي</h3>
+
+        \[ z=\sum_{i=1}^{n}w_ix_i+b \] \[ a=f(z) \]
+
+        <h3>8.2 Sigmoid Activation</h3>
+
+        \[ \sigma(x)=\frac{1}{1+e^{-x}} \]
+
+        <h3>8.3 Tanh Activation</h3>
+
+        \[ \tanh(x) = \frac{e^x-e^{-x}}{e^x+e^{-x}} \]
+
+        <h3>8.4 ReLU Activation</h3>
+
+        \[ ReLU(x)=\max(0,x) \]
+
+        <h3>8.5 Softmax</h3>
+
+        \[ Softmax(z_i) = \frac{e^{z_i}} {\sum_{j=1}^{K}e^{z_j}} \]
+
+        <p>الصيغة المستقرة عدديًا:</p>
+
+        \[ Softmax(z_i) = \frac{e^{z_i-m}} {\sum_{j=1}^{K}e^{z_j-m}} \] \[
+        m=\max_j(z_j) \]
+
+        <h3>8.6 Scaled Dot-Product Attention</h3>
+
+        \[ Attention(Q,K,V) = Softmax \left( \frac{QK^T}{\sqrt{d_k}} \right)V \]
+
+        <p>حيث:</p>
+
+        <ul>
+          <li>Q: Query Matrix.</li>
+          <li>K: Key Matrix.</li>
+          <li>V: Value Matrix.</li>
+          <li>\(d_k\): عدد أبعاد مفاتيح الانتباه.</li>
+        </ul>
+
+        <h3>8.7 Multi-Head Attention</h3>
+
+        \[ head_i = Attention(QW_i^Q,KW_i^K,VW_i^V) \] \[ MultiHead(Q,K,V) =
+        Concat(head_1,\ldots,head_h)W^O \]
+
+        <p>
+          حيث \(h\) هو عدد رؤوس الانتباه، و\(W\) تمثل مصفوفات الأوزان القابلة
+          للتعلم.
+        </p>
+      </section>
+
+      <!-- 9. Notation Reference -->
+
+      <section>
+        <h2>9. مرجع الرموز الرياضية</h2>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>المعنى</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>\(x,y\)</td>
+                <td>متغيرات أو قيم عددية.</td>
+              </tr>
+
+              <tr>
+                <td>\(\mathbf{x}\)</td>
+                <td>متجه.</td>
+              </tr>
+
+              <tr>
+                <td>\(A,B\)</td>
+                <td>مصفوفات أو أحداث احتمالية حسب السياق.</td>
+              </tr>
+
+              <tr>
+                <td>\(I\)</td>
+                <td>مصفوفة الوحدة.</td>
+              </tr>
+
+              <tr>
+                <td>\(n,N\)</td>
+                <td>حجم العينة أو عدد العناصر.</td>
+              </tr>
+
+              <tr>
+                <td>\(\mu\)</td>
+                <td>متوسط المجتمع الإحصائي.</td>
+              </tr>
+
+              <tr>
+                <td>\(\sigma\)</td>
+                <td>الانحراف المعياري للمجتمع.</td>
+              </tr>
+
+              <tr>
+                <td>\(\eta\)</td>
+                <td>معدل التعلم.</td>
+              </tr>
+
+              <tr>
+                <td>\(\lambda\)</td>
+                <td>قيمة ذاتية أو معامل تنظيم حسب السياق.</td>
+              </tr>
+
+              <tr>
+                <td>\(\nabla\)</td>
+                <td>عامل التدرج.</td>
+              </tr>
+
+              <tr>
+                <td>\(\partial\)</td>
+                <td>المشتقة الجزئية.</td>
+              </tr>
+
+              <tr>
+                <td>\(\sum\)</td>
+                <td>رمز الجمع.</td>
+              </tr>
+
+              <tr>
+                <td>\(\prod\)</td>
+                <td>رمز الضرب المتكرر.</td>
+              </tr>
+
+              <tr>
+                <td>\(E[X]\)</td>
+                <td>القيمة المتوقعة للمتغير العشوائي.</td>
+              </tr>
+
+              <tr>
+                <td>\(Var(X)\)</td>
+                <td>التباين.</td>
+              </tr>
+
+              <tr>
+                <td>\(L\)</td>
+                <td>دالة الخسارة في سياق التعلم الآلي.</td>
+              </tr>
+
+              <tr>
+                <td>\(\hat{x}\)</td>
+                <td>قيمة مقدرة أو متوقعة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          ملاحظة: قد يختلف معنى الرمز الرياضي حسب المجال والسياق الذي يستخدم
+          فيه.
+        </p>
+      </section>
+
+      <!-- 10. Final Notes -->
+
+      <section>
+        <h2>10. ملاحظات ختامية</h2>
+
+        <ul>
+          <li>
+            بعض المعادلات تعتمد على شروط وافتراضات محددة، لذلك يجب فهم سياق
+            استخدامها.
+          </li>
+
+          <li>
+            يجب الانتباه إلى أبعاد المصفوفات والمتجهات عند تطبيق معادلات الجبر
+            الخطي.
+          </li>
+
+          <li>
+            بعض المقاييس الإحصائية والتقييمية لا تكون معرفة عندما تكون مقاماتها
+            صفرًا.
+          </li>
+
+          <li>
+            تختلف قواعد اللوغاريتم المستخدمة في نظرية المعلومات بحسب السياق،
+            ويجب توضيح الأساس.
+          </li>
+
+          <li>
+            هذه المعادلات تمثل مرجعًا مختصرًا، وليست بديلًا عن الشرح التفصيلي في
+            فصول الكتاب.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Navigation -->
+
+      <section class="chapter-navigation">
+        <a href="appendix-b-numerical-errors.html">
+          الملحق السابق: التقريب العددي وأخطاء الأعداد العائمة
+        </a>
+
+        <a href="../index.html"> العودة إلى الصفحة الرئيسية </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>AI Mathematics Book — Essential Mathematical Formula Reference</p>
+    </footer>
+  </body>
+</html>

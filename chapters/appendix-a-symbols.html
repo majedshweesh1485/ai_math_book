@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الملحق A | الرموز والمصطلحات الرياضية</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.body)"
+    ></script>
+
+    <script defer src="../assets/js/theme.js"></script>
+
+    <style>
+      .katex {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
+      .katex-display {
+        direction: ltr;
+        text-align: center;
+        unicode-bidi: isolate;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="chapter-header">
+      <div class="container">
+        <p class="chapter-number">Appendix A</p>
+        <h1>الرموز والمصطلحات الرياضية</h1>
+        <p class="chapter-subtitle">Mathematical Symbols and Terminology</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="chapter-intro">
+        <h2>مقدمة</h2>
+
+        <p>
+          يجمع هذا الملحق أهم الرموز الرياضية والمصطلحات المستخدمة في فصول
+          الكتاب، مع تعريف مختصر لكل رمز أو مفهوم. الهدف هو توفير مرجع سريع
+          يساعد على قراءة المعادلات وفهم الصيغ الرياضية في مجال الذكاء
+          الاصطناعي.
+        </p>
+      </section>
+
+      <section>
+        <h2>A.1 الرموز العامة (General Symbols)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(=\)</td>
+              <td>يساوي (Equal)</td>
+            </tr>
+            <tr>
+              <td>\(\neq\)</td>
+              <td>لا يساوي (Not Equal)</td>
+            </tr>
+            <tr>
+              <td>\(\approx\)</td>
+              <td>يساوي تقريبًا (Approximately Equal)</td>
+            </tr>
+            <tr>
+              <td>\(\propto\)</td>
+              <td>يتناسب مع (Proportional To)</td>
+            </tr>
+            <tr>
+              <td>\(\in\)</td>
+              <td>ينتمي إلى (Element Of)</td>
+            </tr>
+            <tr>
+              <td>\(\notin\)</td>
+              <td>لا ينتمي إلى (Not Element Of)</td>
+            </tr>
+            <tr>
+              <td>\(\subseteq\)</td>
+              <td>مجموعة جزئية أو مساوية (Subset)</td>
+            </tr>
+            <tr>
+              <td>\(\cup\)</td>
+              <td>اتحاد المجموعات (Union)</td>
+            </tr>
+            <tr>
+              <td>\(\cap\)</td>
+              <td>تقاطع المجموعات (Intersection)</td>
+            </tr>
+            <tr>
+              <td>\(\forall\)</td>
+              <td>لكل (For All)</td>
+            </tr>
+            <tr>
+              <td>\(\exists\)</td>
+              <td>يوجد (There Exists)</td>
+            </tr>
+            <tr>
+              <td>\(\infty\)</td>
+              <td>ما لا نهاية (Infinity)</td>
+            </tr>
+            <tr>
+              <td>\(\sum\)</td>
+              <td>المجموع (Summation)</td>
+            </tr>
+            <tr>
+              <td>\(\prod\)</td>
+              <td>حاصل الضرب (Product)</td>
+            </tr>
+            <tr>
+              <td>\(\sqrt{x}\)</td>
+              <td>الجذر التربيعي (Square Root)</td>
+            </tr>
+            <tr>
+              <td>\(|x|\)</td>
+              <td>القيمة المطلقة (Absolute Value)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.2 رموز المتغيرات والدوال (Variables & Functions)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(x,y,z\)</td>
+              <td>متغيرات رياضية (Variables)</td>
+            </tr>
+            <tr>
+              <td>\(f(x)\)</td>
+              <td>دالة في المتغير x</td>
+            </tr>
+            <tr>
+              <td>\(f:X\rightarrow Y\)</td>
+              <td>دالة تحول عناصر X إلى عناصر Y</td>
+            </tr>
+            <tr>
+              <td>\(n\)</td>
+              <td>عدد العناصر أو المشاهدات</td>
+            </tr>
+            <tr>
+              <td>\(i,j,k\)</td>
+              <td>فهارس (Indices)</td>
+            </tr>
+            <tr>
+              <td>\(\theta\)</td>
+              <td>معامل أو مجموعة معاملات النموذج</td>
+            </tr>
+            <tr>
+              <td>\(w\)</td>
+              <td>وزن (Weight)</td>
+            </tr>
+            <tr>
+              <td>\(b\)</td>
+              <td>انحياز (Bias)</td>
+            </tr>
+            <tr>
+              <td>\(\hat{x}\)</td>
+              <td>قيمة مقدرة أو متوقعة</td>
+            </tr>
+            <tr>
+              <td>\(\bar{x}\)</td>
+              <td>المتوسط الحسابي لعينة</td>
+            </tr>
+            <tr>
+              <td>\(x_i\)</td>
+              <td>العنصر رقم i</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.3 رموز الجبر الخطي (Linear Algebra)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(\mathbf{x}\)</td>
+              <td>متجه (Vector)</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{A}\)</td>
+              <td>مصفوفة (Matrix)</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{A}^T\)</td>
+              <td>منقول المصفوفة (Transpose)</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{A}^{-1}\)</td>
+              <td>معكوس المصفوفة (Inverse)</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{I}\)</td>
+              <td>مصفوفة الوحدة (Identity Matrix)</td>
+            </tr>
+            <tr>
+              <td>\(\det(A)\)</td>
+              <td>محدد المصفوفة (Determinant)</td>
+            </tr>
+            <tr>
+              <td>\(\operatorname{tr}(A)\)</td>
+              <td>أثر المصفوفة (Trace)</td>
+            </tr>
+            <tr>
+              <td>\(\operatorname{rank}(A)\)</td>
+              <td>رتبة المصفوفة (Rank)</td>
+            </tr>
+            <tr>
+              <td>\(\|x\|\)</td>
+              <td>معيار المتجه (Norm)</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{x}^T\mathbf{y}\)</td>
+              <td>الضرب النقطي (Dot Product)</td>
+            </tr>
+            <tr>
+              <td>\(\lambda\)</td>
+              <td>قيمة ذاتية (Eigenvalue)</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{v}\)</td>
+              <td>متجه ذاتي عند استخدامه في Eigenvectors</td>
+            </tr>
+            <tr>
+              <td>\(\mathbf{A}^{+}\)</td>
+              <td>المعكوس الزائف (Pseudo-Inverse)</td>
+            </tr>
+            <tr>
+              <td>\(\otimes\)</td>
+              <td>حاصل ضرب Kronecker</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.4 رموز التفاضل والتكامل (Calculus)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(\frac{dy}{dx}\)</td>
+              <td>المشتقة الأولى</td>
+            </tr>
+            <tr>
+              <td>\(\frac{d^2y}{dx^2}\)</td>
+              <td>المشتقة الثانية</td>
+            </tr>
+            <tr>
+              <td>\(\frac{\partial f}{\partial x}\)</td>
+              <td>المشتقة الجزئية</td>
+            </tr>
+            <tr>
+              <td>\(\nabla f\)</td>
+              <td>التدرج (Gradient)</td>
+            </tr>
+            <tr>
+              <td>\(\nabla^2 f\)</td>
+              <td>مصفوفة Hessian</td>
+            </tr>
+            <tr>
+              <td>\(J\)</td>
+              <td>مصفوفة Jacobian</td>
+            </tr>
+            <tr>
+              <td>\(\int f(x)\,dx\)</td>
+              <td>التكامل غير المحدد</td>
+            </tr>
+            <tr>
+              <td>\(\lim_{x\to a}f(x)\)</td>
+              <td>النهاية (Limit)</td>
+            </tr>
+            <tr>
+              <td>\(\Delta x\)</td>
+              <td>التغير في x</td>
+            </tr>
+            <tr>
+              <td>\(\frac{\partial L}{\partial \theta}\)</td>
+              <td>مشتقة دالة الخسارة بالنسبة للمعامل</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.5 رموز الاحتمالات والإحصاء (Probability & Statistics)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(P(A)\)</td>
+              <td>احتمال الحدث A</td>
+            </tr>
+            <tr>
+              <td>\(P(A|B)\)</td>
+              <td>احتمال A بشرط وقوع B</td>
+            </tr>
+            <tr>
+              <td>\(P(A,B)\)</td>
+              <td>الاحتمال المشترك</td>
+            </tr>
+            <tr>
+              <td>\(X\)</td>
+              <td>متغير عشوائي</td>
+            </tr>
+            <tr>
+              <td>\(\mathbb{E}[X]\)</td>
+              <td>القيمة المتوقعة</td>
+            </tr>
+            <tr>
+              <td>\(\operatorname{Var}(X)\)</td>
+              <td>التباين</td>
+            </tr>
+            <tr>
+              <td>\(\sigma\)</td>
+              <td>الانحراف المعياري أو معامل آخر حسب السياق</td>
+            </tr>
+            <tr>
+              <td>\(\mu\)</td>
+              <td>المتوسط أو معلمة الموقع</td>
+            </tr>
+            <tr>
+              <td>\(\operatorname{Cov}(X,Y)\)</td>
+              <td>التغاير</td>
+            </tr>
+            <tr>
+              <td>\(\rho\)</td>
+              <td>معامل الارتباط في بعض الصيغ</td>
+            </tr>
+            <tr>
+              <td>\(H(X)\)</td>
+              <td>Entropy</td>
+            </tr>
+            <tr>
+              <td>\(D_{KL}(P\|Q)\)</td>
+              <td>تباعد Kullback-Leibler</td>
+            </tr>
+            <tr>
+              <td>\(\mathcal{N}(\mu,\sigma^2)\)</td>
+              <td>التوزيع الطبيعي</td>
+            </tr>
+            <tr>
+              <td>\(\mathbb{P}\)</td>
+              <td>رمز فضاء احتمالي في بعض المراجع</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.6 رموز التعلم الآلي (Machine Learning)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>الرمز أو المصطلح</th>
+              <th>المعنى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>\(y\)</td>
+              <td>القيمة الحقيقية أو الهدف</td>
+            </tr>
+            <tr>
+              <td>\(\hat{y}\)</td>
+              <td>القيمة المتوقعة</td>
+            </tr>
+            <tr>
+              <td>\(L\)</td>
+              <td>دالة الخسارة (Loss)</td>
+            </tr>
+            <tr>
+              <td>\(J(\theta)\)</td>
+              <td>دالة الهدف (Objective Function)</td>
+            </tr>
+            <tr>
+              <td>\(\eta\)</td>
+              <td>معدل التعلم (Learning Rate)</td>
+            </tr>
+            <tr>
+              <td>\(\lambda\)</td>
+              <td>معامل تنظيم أو قيمة ذاتية حسب السياق</td>
+            </tr>
+            <tr>
+              <td>\(TP\)</td>
+              <td>True Positive</td>
+            </tr>
+            <tr>
+              <td>\(TN\)</td>
+              <td>True Negative</td>
+            </tr>
+            <tr>
+              <td>\(FP\)</td>
+              <td>False Positive</td>
+            </tr>
+            <tr>
+              <td>\(FN\)</td>
+              <td>False Negative</td>
+            </tr>
+            <tr>
+              <td>\(Q,K,V\)</td>
+              <td>Query, Key, Value في Attention</td>
+            </tr>
+            <tr>
+              <td>\(d_k\)</td>
+              <td>عدد أبعاد Key في Attention</td>
+            </tr>
+            <tr>
+              <td>\(\alpha\)</td>
+              <td>معامل يحدد وفق النموذج أو الصيغة</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.7 المصطلحات الأساسية (Core Terminology)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>المصطلح</th>
+              <th>التعريف العربي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Scalar</td>
+              <td>قيمة عددية منفردة.</td>
+            </tr>
+            <tr>
+              <td>Vector</td>
+              <td>مجموعة مرتبة من القيم.</td>
+            </tr>
+            <tr>
+              <td>Matrix</td>
+              <td>ترتيب ثنائي الأبعاد من القيم.</td>
+            </tr>
+            <tr>
+              <td>Tensor</td>
+              <td>تعميم متعدد الأبعاد للمصفوفات.</td>
+            </tr>
+            <tr>
+              <td>Embedding</td>
+              <td>تمثيل رقمي كثيف لكيان أو عنصر.</td>
+            </tr>
+            <tr>
+              <td>Gradient</td>
+              <td>متجه المشتقات الجزئية لدالة.</td>
+            </tr>
+            <tr>
+              <td>Backpropagation</td>
+              <td>خوارزمية حساب التدرجات في الشبكات العصبية.</td>
+            </tr>
+            <tr>
+              <td>Optimization</td>
+              <td>البحث عن قيم معاملات تحقق أفضل قيمة لدالة الهدف.</td>
+            </tr>
+            <tr>
+              <td>Regularization</td>
+              <td>تقنيات للحد من التعقيد والمساعدة على تقليل فرط التخصيص.</td>
+            </tr>
+            <tr>
+              <td>Overfitting</td>
+              <td>فرط التخصيص لبيانات التدريب.</td>
+            </tr>
+            <tr>
+              <td>Underfitting</td>
+              <td>عدم قدرة النموذج على تعلم الأنماط الأساسية للبيانات.</td>
+            </tr>
+            <tr>
+              <td>Loss Function</td>
+              <td>دالة تقيس خطأ النموذج.</td>
+            </tr>
+            <tr>
+              <td>Activation Function</td>
+              <td>دالة تنشيط تضيف اللاخطية إلى الشبكة.</td>
+            </tr>
+            <tr>
+              <td>Attention</td>
+              <td>آلية لتحديد أهمية المعلومات المختلفة أثناء المعالجة.</td>
+            </tr>
+            <tr>
+              <td>Transformer</td>
+              <td>معمارية تعتمد على آليات الانتباه لمعالجة التسلسلات.</td>
+            </tr>
+            <tr>
+              <td>Perplexity</td>
+              <td>مقياس لعدم اليقين في توقع الرموز في نماذج اللغة.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>A.8 ملاحظة حول الرموز</h2>
+
+        <p>
+          قد يستخدم الرمز الرياضي نفسه لمعانٍ مختلفة في فروع الرياضيات المتعددة.
+          لذلك يجب دائمًا قراءة الرمز في سياق المعادلة والفصل الذي ورد فيه.
+        </p>
+
+        <p>
+          على سبيل المثال، قد يمثل الرمز \(\lambda\) قيمة ذاتية في الجبر الخطي،
+          أو معامل تنظيم في التعلم الآلي.
+        </p>
+      </section>
+
+      <nav class="chapter-navigation">
+        <a href="../index.html" class="prev-chapter">
+          العودة إلى فهرس الكتاب
+        </a>
+
+        <a href="appendix-b-numerical-errors.html" class="next-chapter">
+          الملحق التالي: التقريب العددي
+        </a>
+      </nav>
+    </main>
+
+    <footer class="chapter-footer">
+      <div class="container">
+        <p>AI Mathematics Book | Appendix A</p>
+      </div>
+    </footer>
+  </body>
+</html>

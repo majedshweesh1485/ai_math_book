@@ -23,6 +23,8 @@
       onload="renderMathInElement(document.body)"
     ></script>
 
+    <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
     <script defer src="../assets/js/theme.js"></script>
 
     <style>
@@ -35,6 +37,30 @@
         direction: ltr;
         text-align: center;
         unicode-bidi: isolate;
+      }
+
+      .chart-container {
+        width: 100%;
+        min-height: 360px;
+        margin: 24px 0;
+        padding: 12px;
+        background: var(--card-bg, #ffffff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 12px;
+        direction: ltr;
+      }
+
+      .chart-title {
+        margin-top: 28px;
+        margin-bottom: 10px;
+      }
+
+      .chart-fallback {
+        padding: 18px;
+        text-align: center;
+        color: #b45309;
+        background: #fffbeb;
+        border-radius: 8px;
       }
     </style>
   </head>
@@ -63,6 +89,8 @@
           الرياضي لكثير من النماذج الحديثة، بما فيها نماذج اللغة الكبيرة (LLMs).
         </p>
       </section>
+
+      <!-- 8.1 Neural Networks -->
 
       <section>
         <h2>8.1 الشبكات العصبية من منظور رياضي</h2>
@@ -108,7 +136,13 @@
         <p>
           بعد ذلك نمرر القيمة \(2.6\) إلى دالة التنشيط للحصول على الخرج النهائي.
         </p>
+
+        <h3 class="chart-title">تمثيل حساب العصبون</h3>
+
+        <div id="neuron-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.2 Sigmoid -->
 
       <section>
         <h2>8.2 دالة Sigmoid</h2>
@@ -151,7 +185,13 @@
           عندما تكون المدخلات كبيرة جدًا أو صغيرة جدًا، تصبح المشتقة قريبة من
           الصفر، مما قد يؤدي إلى مشكلة تلاشي التدرج (Vanishing Gradient).
         </p>
+
+        <h3 class="chart-title">الرسم البياني لدالة Sigmoid ومشتقتها</h3>
+
+        <div id="sigmoid-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.3 Tanh -->
 
       <section>
         <h2>8.3 دالة Tanh</h2>
@@ -187,6 +227,8 @@
           أيضًا من مشكلة تلاشي التدرج.
         </p>
       </section>
+
+      <!-- 8.4 ReLU -->
 
       <section>
         <h2>8.4 دالة ReLU</h2>
@@ -225,7 +267,13 @@
             هذه المشكلة باسم Dying ReLU.
           </li>
         </ul>
+
+        <h3 class="chart-title">مقارنة Sigmoid وTanh وReLU</h3>
+
+        <div id="activation-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.5 Other Activation Functions -->
 
       <section>
         <h2>8.5 دوال تنشيط أخرى (Nonlinear Activation Functions)</h2>
@@ -305,7 +353,13 @@
             </tr>
           </tbody>
         </table>
+
+        <h3 class="chart-title">مقارنة Leaky ReLU وELU وGELU</h3>
+
+        <div id="advanced-activation-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.6 Softmax -->
 
       <section>
         <h2>8.6 دالة Softmax</h2>
@@ -369,7 +423,13 @@
           لا تغير هذه العملية الاحتمالات الناتجة رياضيًا، لكنها تساعد على تقليل
           مخاطر Overflow.
         </p>
+
+        <h3 class="chart-title">تحويل Logits إلى احتمالات باستخدام Softmax</h3>
+
+        <div id="softmax-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.7 Attention -->
 
       <section>
         <h2>8.7 مقدمة إلى آلية الانتباه (Attention)</h2>
@@ -405,7 +465,13 @@
         </p>
 
         <p>تستخدم هذه الأوزان لتحديد مقدار مساهمة كل Value في الخرج النهائي.</p>
+
+        <h3 class="chart-title">توضيح أوزان الانتباه بين عناصر التسلسل</h3>
+
+        <div id="attention-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.8 Scaled Dot Product Attention -->
 
       <section>
         <h2>8.8 Scaled Dot-Product Attention</h2>
@@ -481,6 +547,8 @@
         </p>
       </section>
 
+      <!-- 8.9 Multi Head Attention -->
+
       <section>
         <h2>8.9 Multi-Head Attention</h2>
 
@@ -515,7 +583,13 @@
         </ul>
 
         <p>يسمح هذا التصميم بتعلم أكثر من نوع من العلاقات في الطبقة نفسها.</p>
+
+        <h3 class="chart-title">تصور تعدد رؤوس الانتباه</h3>
+
+        <div id="multihead-chart" class="chart-container"></div>
       </section>
+
+      <!-- 8.10 Causal Attention Mask -->
 
       <section>
         <h2>8.10 Causal Attention Mask</h2>
@@ -538,7 +612,13 @@
           يسمح هذا الأسلوب للنموذج باستخدام المعلومات السابقة والحالية فقط عند
           التنبؤ بالرمز التالي.
         </p>
+
+        <h3 class="chart-title">مصفوفة Causal Attention Mask</h3>
+
+        <div id="causal-mask-chart" class="chart-container"></div>
       </section>
+
+      <!-- Summary -->
 
       <section class="chapter-summary">
         <h2>ملخص الفصل</h2>
@@ -579,5 +659,424 @@
         <p>AI Mathematics Book | Chapter 08</p>
       </div>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof Plotly === "undefined") {
+          document.querySelectorAll(".chart-container").forEach(function (el) {
+            el.innerHTML =
+              '<div class="chart-fallback">تعذر تحميل مكتبة Plotly.js. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.</div>';
+          });
+          return;
+        }
+
+        const baseLayout = {
+          autosize: true,
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: {
+            family: "Arial, sans-serif",
+            size: 13,
+          },
+          margin: {
+            l: 55,
+            r: 30,
+            t: 45,
+            b: 55,
+          },
+          hovermode: "closest",
+        };
+
+        const config = {
+          responsive: true,
+          displayModeBar: false,
+        };
+
+        function drawChart(id, data, layout) {
+          const element = document.getElementById(id);
+
+          if (!element) return;
+
+          Plotly.newPlot(
+            element,
+            data,
+            {
+              ...baseLayout,
+              ...layout,
+            },
+            config,
+          ).catch(function () {
+            element.innerHTML =
+              '<div class="chart-fallback">تعذر إنشاء الرسم البياني.</div>';
+          });
+        }
+
+        function range(start, end, step) {
+          const values = [];
+
+          for (let x = start; x <= end + 0.00001; x += step) {
+            values.push(Number(x.toFixed(4)));
+          }
+
+          return values;
+        }
+
+        // 8.1 Neuron: weighted inputs and bias.
+
+        drawChart(
+          "neuron-chart",
+          [
+            {
+              type: "bar",
+              x: ["x1 × w1", "x2 × w2", "Bias"],
+              y: [1, 0.6, 1],
+              text: ["1.0", "0.6", "1.0"],
+              textposition: "auto",
+              name: "Contributions",
+            },
+            {
+              type: "scatter",
+              x: ["Final z"],
+              y: [2.6],
+              mode: "markers+text",
+              text: ["z = 2.6"],
+              textposition: "top center",
+              marker: {
+                size: 14,
+              },
+              name: "Neuron Output",
+            },
+          ],
+          {
+            title: "Neuron Weighted Sum",
+            xaxis: {
+              title: "Input Contributions",
+            },
+            yaxis: {
+              title: "Value",
+              rangemode: "tozero",
+            },
+          },
+        );
+
+        // 8.2 Sigmoid and its derivative.
+
+        const xValues = range(-8, 8, 0.2);
+
+        const sigmoid = xValues.map(function (x) {
+          return 1 / (1 + Math.exp(-x));
+        });
+
+        const sigmoidDerivative = sigmoid.map(function (y) {
+          return y * (1 - y);
+        });
+
+        drawChart(
+          "sigmoid-chart",
+          [
+            {
+              x: xValues,
+              y: sigmoid,
+              type: "scatter",
+              mode: "lines",
+              name: "Sigmoid",
+            },
+            {
+              x: xValues,
+              y: sigmoidDerivative,
+              type: "scatter",
+              mode: "lines",
+              name: "Sigmoid Derivative",
+            },
+          ],
+          {
+            title: "Sigmoid Function and Derivative",
+            xaxis: {
+              title: "Input (x)",
+            },
+            yaxis: {
+              title: "Output",
+              range: [0, 1.05],
+            },
+          },
+        );
+
+        // 8.3 Activation functions.
+
+        const activationX = range(-5, 5, 0.1);
+
+        drawChart(
+          "activation-chart",
+          [
+            {
+              x: activationX,
+              y: activationX.map(function (x) {
+                return 1 / (1 + Math.exp(-x));
+              }),
+              type: "scatter",
+              mode: "lines",
+              name: "Sigmoid",
+            },
+            {
+              x: activationX,
+              y: activationX.map(function (x) {
+                return Math.tanh(x);
+              }),
+              type: "scatter",
+              mode: "lines",
+              name: "Tanh",
+            },
+            {
+              x: activationX,
+              y: activationX.map(function (x) {
+                return Math.max(0, x);
+              }),
+              type: "scatter",
+              mode: "lines",
+              name: "ReLU",
+            },
+          ],
+          {
+            title: "Activation Functions Comparison",
+            xaxis: {
+              title: "Input (x)",
+            },
+            yaxis: {
+              title: "Output",
+            },
+          },
+        );
+
+        // 8.5 Advanced activation functions.
+        // ELU uses alpha = 1.0 and GELU uses the tanh approximation.
+
+        function erfApprox(x) {
+          const sign = x < 0 ? -1 : 1;
+          const a = Math.abs(x);
+          const t = 1 / (1 + 0.3275911 * a);
+
+          const y =
+            1 -
+            ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t -
+              0.284496736) *
+              t +
+              0.254829592) *
+              t *
+              Math.exp(-a * a);
+
+          return sign * y;
+        }
+
+        drawChart(
+          "advanced-activation-chart",
+          [
+            {
+              x: activationX,
+              y: activationX.map(function (x) {
+                return x > 0 ? x : 0.01 * x;
+              }),
+              type: "scatter",
+              mode: "lines",
+              name: "Leaky ReLU",
+            },
+            {
+              x: activationX,
+              y: activationX.map(function (x) {
+                return x > 0 ? x : Math.exp(x) - 1;
+              }),
+              type: "scatter",
+              mode: "lines",
+              name: "ELU (alpha = 1)",
+            },
+            {
+              x: activationX,
+              y: activationX.map(function (x) {
+                const c = Math.sqrt(2 / Math.PI);
+                return (
+                  0.5 * x * (1 + Math.tanh(c * (x + 0.044715 * Math.pow(x, 3))))
+                );
+              }),
+              type: "scatter",
+              mode: "lines",
+              name: "GELU (approximation)",
+            },
+          ],
+          {
+            title: "Advanced Activation Functions",
+            xaxis: {
+              title: "Input (x)",
+            },
+            yaxis: {
+              title: "Output",
+            },
+          },
+        );
+
+        // 8.6 Softmax.
+
+        const logits = [1, 2, 3];
+        const maxLogit = Math.max(...logits);
+
+        const exponentials = logits.map(function (z) {
+          return Math.exp(z - maxLogit);
+        });
+
+        const sumExp = exponentials.reduce(function (a, b) {
+          return a + b;
+        }, 0);
+
+        const probabilities = exponentials.map(function (value) {
+          return value / sumExp;
+        });
+
+        drawChart(
+          "softmax-chart",
+          [
+            {
+              type: "bar",
+              x: ["Class 1", "Class 2", "Class 3"],
+              y: logits,
+              name: "Logits",
+              text: logits.map(String),
+              textposition: "auto",
+            },
+            {
+              type: "bar",
+              x: ["Class 1", "Class 2", "Class 3"],
+              y: probabilities,
+              name: "Softmax Probabilities",
+              text: probabilities.map(function (p) {
+                return p.toFixed(3);
+              }),
+              textposition: "auto",
+            },
+          ],
+          {
+            title: "Logits vs Softmax Probabilities",
+            barmode: "group",
+            xaxis: {
+              title: "Classes",
+            },
+            yaxis: {
+              title: "Value",
+              rangemode: "tozero",
+            },
+          },
+        );
+
+        // 8.7 Attention weights.
+        // Illustrative example, not model-generated attention data.
+
+        drawChart(
+          "attention-chart",
+          [
+            {
+              type: "bar",
+              x: ["Token 1", "Token 2", "Token 3"],
+              y: [0.15, 0.67, 0.18],
+              text: ["0.15", "0.67", "0.18"],
+              textposition: "auto",
+              name: "Attention Weights",
+            },
+          ],
+          {
+            title: "Illustrative Attention Weights",
+            xaxis: {
+              title: "Input Tokens",
+            },
+            yaxis: {
+              title: "Attention Weight",
+              range: [0, 1],
+            },
+          },
+        );
+
+        // 8.9 Multi-Head Attention.
+        // Illustrative weights for three heads.
+
+        drawChart(
+          "multihead-chart",
+          [
+            {
+              type: "bar",
+              x: ["Token 1", "Token 2", "Token 3"],
+              y: [0.7, 0.2, 0.1],
+              name: "Head 1",
+            },
+            {
+              type: "bar",
+              x: ["Token 1", "Token 2", "Token 3"],
+              y: [0.1, 0.7, 0.2],
+              name: "Head 2",
+            },
+            {
+              type: "bar",
+              x: ["Token 1", "Token 2", "Token 3"],
+              y: [0.2, 0.2, 0.6],
+              name: "Head 3",
+            },
+          ],
+          {
+            title: "Illustrative Multi-Head Attention",
+            barmode: "group",
+            xaxis: {
+              title: "Input Tokens",
+            },
+            yaxis: {
+              title: "Attention Weight",
+              range: [0, 1],
+            },
+          },
+        );
+
+        // 8.10 Causal Attention Mask.
+        // 1 = allowed, 0 = masked future position.
+
+        const mask = [
+          [1, 0, 0, 0],
+          [1, 1, 0, 0],
+          [1, 1, 1, 0],
+          [1, 1, 1, 1],
+        ];
+
+        drawChart(
+          "causal-mask-chart",
+          [
+            {
+              z: mask,
+              x: ["Token 1", "Token 2", "Token 3", "Token 4"],
+              y: ["Token 1", "Token 2", "Token 3", "Token 4"],
+              type: "heatmap",
+              colorscale: [
+                [0, "#ef4444"],
+                [0.5, "#ef4444"],
+                [0.5, "#22c55e"],
+                [1, "#22c55e"],
+              ],
+              zmin: 0,
+              zmax: 1,
+              showscale: false,
+              text: mask.map(function (row) {
+                return row.map(function (value) {
+                  return value === 1 ? "Allowed" : "Masked";
+                });
+              }),
+              texttemplate: "%{text}",
+            },
+          ],
+          {
+            title: "Causal Attention Mask",
+            xaxis: {
+              title: "Key Position",
+              side: "bottom",
+            },
+            yaxis: {
+              title: "Query Position",
+              autorange: "reversed",
+            },
+          },
+        );
+      });
+    </script>
   </body>
 </html>

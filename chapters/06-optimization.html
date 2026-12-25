@@ -7,14 +7,12 @@
     <title>الفصل السادس | التحسين</title>
 
     <link rel="stylesheet" href="../assets/css/style.css" />
-
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
     />
 
     <style>
-      /* Keep the page RTL while rendering mathematical expressions LTR. */
       .katex {
         direction: ltr;
         unicode-bidi: isolate;
@@ -24,6 +22,32 @@
         direction: ltr;
         text-align: center;
         unicode-bidi: isolate;
+      }
+
+      .chart-container {
+        direction: ltr;
+        width: 100%;
+        min-height: 350px;
+        margin: 24px 0 32px;
+        padding: 12px;
+        background: var(--card-bg, #fff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 12px;
+      }
+
+      .chart-container .chart-fallback {
+        direction: rtl;
+        text-align: center;
+        padding: 30px 12px;
+        color: #777;
+      }
+
+      .chart-caption {
+        margin-top: -18px;
+        margin-bottom: 24px;
+        font-size: 0.9rem;
+        color: var(--text-muted, #777);
+        text-align: center;
       }
     </style>
 
@@ -39,6 +63,7 @@
     ></script>
 
     <script defer src="../assets/js/theme.js"></script>
+    <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   </head>
 
   <body>
@@ -135,6 +160,11 @@
           حيث تمثل \(\theta^*\) المعلمات التي تحقق أقل قيمة لدالة الخسارة ضمن
           مجال البحث المحدد.
         </p>
+
+        <div id="chart-objective" class="chart-container"></div>
+        <p class="chart-caption">
+          تمثيل توضيحي لدالة هدف محدبة ونقطة الحد الأدنى.
+        </p>
       </section>
 
       <!-- 6.2 -->
@@ -199,6 +229,11 @@
         <p>بما أن المشتقة الثانية موجبة، فإن النقطة تمثل قيمة صغرى محلية.</p>
 
         \[ f(2)=2^2-4(2)+3 \] \[ \boxed{f(2)=-1} \]
+
+        <div id="chart-critical" class="chart-container"></div>
+        <p class="chart-caption">
+          مقارنة توضيحية بين نقطة صغرى محلية ونقطة عظمى محلية ونقطة سرج.
+        </p>
       </section>
 
       <!-- 6.3 -->
@@ -259,6 +294,9 @@
           قيمة صغرى عالمية. وهذه الخاصية تجعل تحليل مسائل التحسين أكثر وضوحاً من
           المسائل غير المحدبة.
         </p>
+
+        <div id="chart-convexity" class="chart-container"></div>
+        <p class="chart-caption">مقارنة بين منحنى محدب ومنحنى مقعر.</p>
       </section>
 
       <!-- 6.4 -->
@@ -335,6 +373,11 @@
             اختيار معدل مناسب يساعد على تحقيق توازن بين سرعة التقارب والاستقرار.
           </li>
         </ul>
+
+        <div id="chart-gradient-descent" class="chart-container"></div>
+        <p class="chart-caption">
+          مسار تحديث المعلمات على دالة الخسارة باستخدام قيم توضيحية.
+        </p>
       </section>
 
       <!-- 6.5 -->
@@ -386,19 +429,18 @@
         <h3>مقارنة مختصرة</h3>
 
         <ul>
+          <li><strong>Batch:</strong> يستخدم كامل البيانات في كل تحديث.</li>
+          <li><strong>SGD:</strong> يستخدم عينة واحدة في كل تحديث.</li>
           <li>
-            <strong>Batch:</strong>
-            يستخدم كامل البيانات في كل تحديث.
-          </li>
-          <li>
-            <strong>SGD:</strong>
-            يستخدم عينة واحدة في كل تحديث.
-          </li>
-          <li>
-            <strong>Mini-Batch:</strong>
-            يستخدم مجموعة صغيرة من العينات في كل تحديث.
+            <strong>Mini-Batch:</strong> يستخدم مجموعة صغيرة من العينات في كل
+            تحديث.
           </li>
         </ul>
+
+        <div id="chart-gradient-types" class="chart-container"></div>
+        <p class="chart-caption">
+          رسم توضيحي لاختلاف استقرار مسارات التحديث بين الأنواع الثلاثة.
+        </p>
       </section>
 
       <!-- 6.6 -->
@@ -442,6 +484,11 @@
         <p>
           أما عندما تتذبذب التدرجات بين اتجاهات مختلفة، فقد يساعد الزخم على
           تقليل هذا التذبذب.
+        </p>
+
+        <div id="chart-momentum" class="chart-container"></div>
+        <p class="chart-caption">
+          مقارنة توضيحية لمسار Gradient Descent مع Momentum.
         </p>
       </section>
 
@@ -507,6 +554,11 @@
           <li>تصحيح الانحياز في تقديرات اللحظات.</li>
           <li>أداء عملي جيد في كثير من مسائل التعلم العميق.</li>
         </ul>
+
+        <div id="chart-adam" class="chart-container"></div>
+        <p class="chart-caption">
+          توضيح مبسط لتغير معدل التحديث الفعال عبر التكرارات.
+        </p>
       </section>
 
       <!-- 6.8 -->
@@ -545,12 +597,11 @@
 
         <ul>
           <li>
-            <strong>L1:</strong>
-            تعتمد على القيم المطلقة، وقد تنتج معلمات صفرية.
+            <strong>L1:</strong> تعتمد على القيم المطلقة، وقد تنتج معلمات صفرية.
           </li>
           <li>
-            <strong>L2:</strong>
-            تعتمد على مربعات المعلمات، وتقلل أحجامها بصورة تدريجية.
+            <strong>L2:</strong> تعتمد على مربعات المعلمات، وتقلل أحجامها بصورة
+            تدريجية.
           </li>
         </ul>
 
@@ -569,6 +620,11 @@
         <p>
           لذلك يجب اختيار قوة التنظيم بما يتناسب مع طبيعة البيانات وتعقيد
           النموذج.
+        </p>
+
+        <div id="chart-regularization" class="chart-container"></div>
+        <p class="chart-caption">
+          مقارنة توضيحية لتأثير L1 وL2 على عقوبة المعلمة مع تغير قيمتها.
         </p>
       </section>
 
@@ -643,6 +699,11 @@
           وبما أن دالة الهدف محدبة والقيد خطي، فإن هذه النقطة تحقق الحد الأدنى
           العالمي.
         </p>
+
+        <div id="chart-lagrange" class="chart-container"></div>
+        <p class="chart-caption">
+          خطوط مستوى دالة الهدف مع قيد المساواة x + y = 10.
+        </p>
       </section>
 
       <!-- 6.10 -->
@@ -710,6 +771,11 @@
           عظمى محلية أو نقطة سرج. لذلك يجب تفسير سلوك الخوارزمية في ضوء شكل دالة
           الهدف وشروط المسألة.
         </p>
+
+        <div id="chart-convergence" class="chart-container"></div>
+        <p class="chart-caption">
+          مقارنة توضيحية لتأثير معدلات تعلم مختلفة على سلوك الخسارة.
+        </p>
       </section>
 
       <!-- Summary -->
@@ -726,48 +792,44 @@
 
         <ul>
           <li>
-            <strong>Objective Function:</strong>
-            الدالة التي نريد تصغيرها أو تعظيمها.
+            <strong>Objective Function:</strong> الدالة التي نريد تصغيرها أو
+            تعظيمها.
           </li>
           <li>
-            <strong>Loss Function:</strong>
-            قياس الخطأ بين التوقعات والقيم الحقيقية.
+            <strong>Loss Function:</strong> قياس الخطأ بين التوقعات والقيم
+            الحقيقية.
           </li>
           <li>
-            <strong>Critical Points:</strong>
-            نقاط قد تحتوي على قيم صغرى أو عظمى أو نقاط سرج.
+            <strong>Critical Points:</strong> نقاط قد تحتوي على قيم صغرى أو عظمى
+            أو نقاط سرج.
           </li>
           <li>
-            <strong>Convexity:</strong>
-            خاصية رياضية تساعد على تحليل الحلول المثلى.
+            <strong>Convexity:</strong> خاصية رياضية تساعد على تحليل الحلول
+            المثلى.
           </li>
           <li>
-            <strong>Gradient Descent:</strong>
-            تحديث المعلمات عكس اتجاه التدرج.
+            <strong>Gradient Descent:</strong> تحديث المعلمات عكس اتجاه التدرج.
           </li>
           <li>
-            <strong>Batch, SGD, Mini-Batch:</strong>
-            طرق مختلفة لحساب التدرج من بيانات التدريب.
+            <strong>Batch, SGD, Mini-Batch:</strong> طرق مختلفة لحساب التدرج من
+            بيانات التدريب.
           </li>
           <li>
-            <strong>Momentum:</strong>
-            استخدام التحديثات السابقة لتحسين الحركة.
+            <strong>Momentum:</strong> استخدام التحديثات السابقة لتحسين الحركة.
           </li>
           <li>
-            <strong>Adam:</strong>
-            خوارزمية تكيفية تعتمد على تقدير اللحظات.
+            <strong>Adam:</strong> خوارزمية تكيفية تعتمد على تقدير اللحظات.
           </li>
           <li>
-            <strong>Regularization:</strong>
-            تقليل تعقيد النموذج والحد من فرط التخصيص.
+            <strong>Regularization:</strong> تقليل تعقيد النموذج والحد من فرط
+            التخصيص.
           </li>
           <li>
-            <strong>Lagrange Multipliers:</strong>
-            معالجة مسائل التحسين ذات القيود.
+            <strong>Lagrange Multipliers:</strong> معالجة مسائل التحسين ذات
+            القيود.
           </li>
           <li>
-            <strong>Convergence:</strong>
-            دراسة استقرار عملية التحسين وسلوكها.
+            <strong>Convergence:</strong> دراسة استقرار عملية التحسين وسلوكها.
           </li>
         </ul>
       </section>
@@ -792,5 +854,400 @@
         <p>رياضيات الذكاء الاصطناعي | الفصل السادس: التحسين</p>
       </div>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const chartConfig = {
+          responsive: true,
+          displayModeBar: false,
+          displaylogo: false,
+        };
+
+        const commonLayout = {
+          autosize: true,
+          margin: { t: 35, r: 25, b: 55, l: 55 },
+          font: { family: "Arial, sans-serif", size: 12 },
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          hovermode: "closest",
+        };
+
+        function drawChart(id, data, layout) {
+          const element = document.getElementById(id);
+
+          if (!element) return;
+
+          if (typeof Plotly === "undefined") {
+            element.innerHTML =
+              '<p class="chart-fallback">تعذر تحميل مكتبة الرسوم البيانية. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.</p>';
+            return;
+          }
+
+          try {
+            Plotly.newPlot(
+              element,
+              data,
+              { ...commonLayout, ...layout },
+              chartConfig,
+            );
+          } catch (error) {
+            element.innerHTML =
+              '<p class="chart-fallback">تعذر إنشاء الرسم البياني.</p>';
+          }
+        }
+
+        const x = [];
+        for (let i = -5; i <= 7; i += 0.1) {
+          x.push(Number(i.toFixed(2)));
+        }
+
+        // 6.1 Objective Function
+        drawChart(
+          "chart-objective",
+          [
+            {
+              x,
+              y: x.map((v) => (v - 2) ** 2 + 1),
+              type: "scatter",
+              mode: "lines",
+              name: "f(x) = (x - 2)² + 1",
+              line: { width: 3 },
+            },
+            {
+              x: [2],
+              y: [1],
+              type: "scatter",
+              mode: "markers+text",
+              name: "Minimum",
+              text: ["Minimum"],
+              textposition: "top center",
+              marker: { size: 11 },
+            },
+          ],
+          {
+            title: "Objective Function",
+            xaxis: { title: "x", zeroline: true },
+            yaxis: { title: "f(x)", zeroline: true },
+          },
+        );
+
+        // 6.2 Critical Points
+        const criticalX = [];
+        for (let i = -3; i <= 3; i += 0.05) {
+          criticalX.push(Number(i.toFixed(2)));
+        }
+
+        drawChart(
+          "chart-critical",
+          [
+            {
+              x: criticalX,
+              y: criticalX.map((v) => v * v),
+              type: "scatter",
+              mode: "lines",
+              name: "Local Minimum",
+            },
+            {
+              x: criticalX,
+              y: criticalX.map((v) => -(v * v)),
+              type: "scatter",
+              mode: "lines",
+              name: "Local Maximum",
+            },
+            {
+              x: criticalX,
+              y: criticalX.map((v) => v * v * v),
+              type: "scatter",
+              mode: "lines",
+              name: "Stationary Inflection",
+            },
+            {
+              x: [0, 0],
+              y: [0, 0],
+              type: "scatter",
+              mode: "markers",
+              name: "Stationary Points",
+              marker: { size: 10 },
+            },
+          ],
+          {
+            title: "Examples of Stationary Points",
+            xaxis: { title: "x", zeroline: true },
+            yaxis: { title: "f(x)", zeroline: true },
+          },
+        );
+
+        // 6.3 Convexity and Concavity
+        drawChart(
+          "chart-convexity",
+          [
+            {
+              x,
+              y: x.map((v) => v * v),
+              type: "scatter",
+              mode: "lines",
+              name: "Convex: x²",
+            },
+            {
+              x,
+              y: x.map((v) => -(v * v)),
+              type: "scatter",
+              mode: "lines",
+              name: "Concave: -x²",
+            },
+          ],
+          {
+            title: "Convexity vs Concavity",
+            xaxis: { title: "x", zeroline: true },
+            yaxis: { title: "f(x)", zeroline: true },
+          },
+        );
+
+        // 6.4 Gradient Descent
+        const gdTheta = [4];
+        for (let i = 0; i < 12; i++) {
+          const current = gdTheta[gdTheta.length - 1];
+          gdTheta.push(current - 0.1 * 2 * current);
+        }
+
+        drawChart(
+          "chart-gradient-descent",
+          [
+            {
+              x,
+              y: x.map((v) => v * v),
+              type: "scatter",
+              mode: "lines",
+              name: "Loss Function",
+            },
+            {
+              x: gdTheta,
+              y: gdTheta.map((v) => v * v),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Gradient Descent Steps",
+              marker: { size: 8 },
+              line: { dash: "dot", width: 2 },
+            },
+          ],
+          {
+            title: "Gradient Descent on L(θ) = θ²",
+            xaxis: { title: "θ" },
+            yaxis: { title: "L(θ)" },
+          },
+        );
+
+        // 6.5 Gradient Descent Types
+        const iterations = Array.from({ length: 30 }, (_, i) => i + 1);
+
+        drawChart(
+          "chart-gradient-types",
+          [
+            {
+              x: iterations,
+              y: iterations.map((i) => 1 / (1 + 0.18 * i)),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Batch GD",
+            },
+            {
+              x: iterations,
+              y: iterations.map(
+                (i) => 1 / (1 + 0.18 * i) + 0.08 * Math.sin(i * 1.8),
+              ),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "SGD",
+            },
+            {
+              x: iterations,
+              y: iterations.map(
+                (i) => 1 / (1 + 0.18 * i) + 0.025 * Math.sin(i * 1.5),
+              ),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Mini-Batch GD",
+            },
+          ],
+          {
+            title: "Illustrative Optimization Paths",
+            xaxis: { title: "Iteration" },
+            yaxis: { title: "Illustrative Loss", rangemode: "tozero" },
+          },
+        );
+
+        // 6.6 Momentum
+        const momentumSteps = Array.from({ length: 25 }, (_, i) => i + 1);
+
+        drawChart(
+          "chart-momentum",
+          [
+            {
+              x: momentumSteps,
+              y: momentumSteps.map(
+                (i) => Math.exp(-i / 8) + 0.12 * Math.sin(i * 1.8),
+              ),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Without Momentum",
+            },
+            {
+              x: momentumSteps,
+              y: momentumSteps.map(
+                (i) => Math.exp(-i / 7) + 0.035 * Math.sin(i * 1.1),
+              ),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "With Momentum",
+            },
+          ],
+          {
+            title: "Illustrative Momentum Behavior",
+            xaxis: { title: "Iteration" },
+            yaxis: { title: "Loss" },
+          },
+        );
+
+        // 6.7 Adam
+        drawChart(
+          "chart-adam",
+          [
+            {
+              x: iterations,
+              y: iterations.map((i) => 0.1 / Math.sqrt(i)),
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Adaptive Step Size",
+            },
+            {
+              x: iterations,
+              y: iterations.map(() => 0.1),
+              type: "scatter",
+              mode: "lines",
+              name: "Constant Learning Rate",
+              line: { dash: "dash" },
+            },
+          ],
+          {
+            title: "Illustrative Adaptive Step Size",
+            xaxis: { title: "Iteration" },
+            yaxis: { title: "Step Size" },
+          },
+        );
+
+        // 6.8 Regularization
+        const weights = [];
+        for (let i = -3; i <= 3; i += 0.1) {
+          weights.push(Number(i.toFixed(2)));
+        }
+
+        drawChart(
+          "chart-regularization",
+          [
+            {
+              x: weights,
+              y: weights.map((v) => Math.abs(v)),
+              type: "scatter",
+              mode: "lines",
+              name: "L1 Penalty |θ|",
+            },
+            {
+              x: weights,
+              y: weights.map((v) => v * v),
+              type: "scatter",
+              mode: "lines",
+              name: "L2 Penalty θ²",
+            },
+          ],
+          {
+            title: "L1 and L2 Penalty Functions",
+            xaxis: { title: "Parameter θ", zeroline: true },
+            yaxis: { title: "Penalty", rangemode: "tozero" },
+          },
+        );
+
+        // 6.9 Lagrange Multipliers
+        const axis = [];
+        for (let i = 0; i <= 10; i += 0.25) {
+          axis.push(Number(i.toFixed(2)));
+        }
+
+        const z = axis.map((a) => axis.map((b) => a * a + b * b));
+
+        drawChart(
+          "chart-lagrange",
+          [
+            {
+              x: axis,
+              y: axis,
+              z,
+              type: "contour",
+              colorscale: "Viridis",
+              contours: { coloring: "heatmap", showlabels: true },
+              colorbar: { title: "f(x,y)" },
+              name: "Objective Contours",
+            },
+            {
+              x: axis,
+              y: axis.map((v) => 10 - v),
+              type: "scatter",
+              mode: "lines",
+              name: "Constraint: x + y = 10",
+              line: { width: 4, dash: "dash" },
+            },
+            {
+              x: [5],
+              y: [5],
+              type: "scatter",
+              mode: "markers+text",
+              name: "Optimal Point",
+              text: ["(5, 5)"],
+              textposition: "top center",
+              marker: { size: 12 },
+            },
+          ],
+          {
+            title: "Lagrange Constraint Visualization",
+            xaxis: { title: "x", range: [0, 10] },
+            yaxis: { title: "y", range: [0, 10] },
+          },
+        );
+
+        // 6.10 Convergence and Stability
+        const epochs = Array.from({ length: 40 }, (_, i) => i + 1);
+
+        drawChart(
+          "chart-convergence",
+          [
+            {
+              x: epochs,
+              y: epochs.map((i) => Math.exp(-i / 8) + 0.02),
+              type: "scatter",
+              mode: "lines",
+              name: "Stable Learning Rate",
+            },
+            {
+              x: epochs,
+              y: epochs.map((i) => 1.3 * Math.exp(-i / 18) + 0.1),
+              type: "scatter",
+              mode: "lines",
+              name: "Small Learning Rate",
+            },
+            {
+              x: epochs,
+              y: epochs.map((i) => 0.5 + 0.25 * Math.sin(i * 1.4)),
+              type: "scatter",
+              mode: "lines",
+              name: "Unstable Updates",
+            },
+          ],
+          {
+            title: "Illustrative Convergence Behavior",
+            xaxis: { title: "Epoch" },
+            yaxis: { title: "Loss" },
+          },
+        );
+      });
+    </script>
   </body>
 </html>

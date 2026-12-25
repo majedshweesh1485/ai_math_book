@@ -28,6 +28,9 @@
       src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     ></script>
 
+    <!-- Interactive mathematical visualizations -->
+    <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
     <script defer src="../assets/js/theme.js"></script>
 
     <script>
@@ -237,6 +240,21 @@
             كنقاط في فضاء ثلاثي الأبعاد.
           </p>
 
+          <div class="visualization-box">
+            <h3>تمثيل متجه في فضاء ثلاثي الأبعاد (3D)</h3>
+            <p>
+              يوضح الرسم متجهاً يبدأ من نقطة الأصل ويتجه إلى النقطة (3, 2, 4).
+              يمكن تدوير المشهد وتكبيره لاستكشاف اتجاه المتجه.
+            </p>
+            <div
+              id="vector-3d-plot"
+              class="math-plot"
+              role="img"
+              aria-label="رسم تفاعلي لمتجه في فضاء ثلاثي الأبعاد"
+              style="width: 100%; height: 430px"
+            ></div>
+          </div>
+
           <h3>التعميم إلى أبعاد أعلى</h3>
 
           <p>
@@ -408,6 +426,21 @@
             يجب التمييز بين الضرب العنصري والضرب النقطي؛ فهما عمليتان مختلفتان
             ولهما نتائج مختلفة.
           </p>
+
+          <div class="visualization-box">
+            <h3>التمثيل الهندسي لجمع المتجهات (2D)</h3>
+            <p>
+              يعرض الرسم المتجهين a وb ومحصلة جمعهما. تبدأ جميع المتجهات من نقطة
+              الأصل لتوضيح العلاقة الهندسية بينها.
+            </p>
+            <div
+              id="vector-addition-plot"
+              class="math-plot"
+              role="img"
+              aria-label="رسم تفاعلي لجمع متجهين في المستوى"
+              style="width: 100%; height: 400px"
+            ></div>
+          </div>
         </section>
 
         <!-- 1.5 Norms -->
@@ -681,6 +714,21 @@
             </p>
           </div>
 
+          <div class="visualization-box">
+            <h3>التمثيل الهندسي للإسقاط المتجهي (2D)</h3>
+            <p>
+              يوضح الرسم المتجه a وإسقاطه على اتجاه المتجه b، مع إظهار المركبة
+              العمودية بين نهاية المتجه ونقطة الإسقاط.
+            </p>
+            <div
+              id="vector-projection-plot"
+              class="math-plot"
+              role="img"
+              aria-label="رسم تفاعلي للإسقاط المتجهي على المستوى"
+              style="width: 100%; height: 400px"
+            ></div>
+          </div>
+
           <h3>استخدامات الإسقاط</h3>
 
           <p>
@@ -817,5 +865,203 @@
         <p>الفصل الأول — المتجهات والهندسة</p>
       </div>
     </footer>
+
+    <!-- Interactive plot initialization -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof Plotly === "undefined") {
+          document.querySelectorAll(".math-plot").forEach(function (plot) {
+            plot.textContent =
+              "تعذر تحميل مكتبة الرسوم التفاعلية. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.";
+          });
+          return;
+        }
+
+        const commonLayout = {
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: {
+            family: "Arial, sans-serif",
+            size: 13,
+          },
+          margin: { l: 45, r: 25, t: 25, b: 45 },
+          showlegend: true,
+        };
+
+        const commonConfig = {
+          responsive: true,
+          displaylogo: false,
+        };
+
+        // 3D vector
+        Plotly.newPlot(
+          "vector-3d-plot",
+          [
+            {
+              type: "scatter3d",
+              mode: "lines+markers",
+              x: [0, 3],
+              y: [0, 2],
+              z: [0, 4],
+              line: { width: 7 },
+              marker: { size: [3, 5] },
+              name: "Vector v = (3, 2, 4)",
+            },
+            {
+              type: "scatter3d",
+              mode: "markers+text",
+              x: [3],
+              y: [2],
+              z: [4],
+              text: ["(3, 2, 4)"],
+              textposition: "top center",
+              marker: { size: 4 },
+              name: "Endpoint",
+            },
+          ],
+          {
+            ...commonLayout,
+            scene: {
+              xaxis: { title: "X", zeroline: true },
+              yaxis: { title: "Y", zeroline: true },
+              zaxis: { title: "Z", zeroline: true },
+              aspectmode: "cube",
+            },
+          },
+          commonConfig,
+        );
+
+        // 2D vector addition
+        Plotly.newPlot(
+          "vector-addition-plot",
+          [
+            {
+              type: "scatter",
+              mode: "lines+markers",
+              x: [0, 2],
+              y: [0, 3],
+              name: "a = (2, 3)",
+              line: { width: 4 },
+            },
+            {
+              type: "scatter",
+              mode: "lines+markers",
+              x: [0, 4],
+              y: [0, 1],
+              name: "b = (4, 1)",
+              line: { width: 4 },
+            },
+            {
+              type: "scatter",
+              mode: "lines+markers",
+              x: [0, 6],
+              y: [0, 4],
+              name: "a + b = (6, 4)",
+              line: { width: 4, dash: "dash" },
+            },
+          ],
+          {
+            ...commonLayout,
+            xaxis: { title: "X", zeroline: true, range: [-1, 7] },
+            yaxis: {
+              title: "Y",
+              zeroline: true,
+              range: [-1, 5],
+              scaleanchor: "x",
+            },
+            annotations: [
+              {
+                x: 2,
+                y: 3,
+                ax: 0,
+                ay: 0,
+                xref: "x",
+                yref: "y",
+                axref: "x",
+                ayref: "y",
+                showarrow: true,
+                arrowhead: 3,
+                arrowsize: 1.2,
+                arrowwidth: 2,
+                text: "",
+              },
+              {
+                x: 4,
+                y: 1,
+                ax: 0,
+                ay: 0,
+                xref: "x",
+                yref: "y",
+                axref: "x",
+                ayref: "y",
+                showarrow: true,
+                arrowhead: 3,
+                arrowsize: 1.2,
+                arrowwidth: 2,
+                text: "",
+              },
+              {
+                x: 6,
+                y: 4,
+                ax: 0,
+                ay: 0,
+                xref: "x",
+                yref: "y",
+                axref: "x",
+                ayref: "y",
+                showarrow: true,
+                arrowhead: 3,
+                arrowsize: 1.2,
+                arrowwidth: 2,
+                text: "",
+              },
+            ],
+          },
+          commonConfig,
+        );
+
+        // 2D vector projection
+        Plotly.newPlot(
+          "vector-projection-plot",
+          [
+            {
+              type: "scatter",
+              mode: "lines+markers",
+              x: [0, 3],
+              y: [0, 4],
+              name: "a = (3, 4)",
+              line: { width: 4 },
+            },
+            {
+              type: "scatter",
+              mode: "lines+markers",
+              x: [0, 3],
+              y: [0, 0],
+              name: "Projection = (3, 0)",
+              line: { width: 4, dash: "dash" },
+            },
+            {
+              type: "scatter",
+              mode: "lines",
+              x: [3, 3],
+              y: [0, 4],
+              name: "Perpendicular component",
+              line: { width: 3, dash: "dot" },
+            },
+          ],
+          {
+            ...commonLayout,
+            xaxis: { title: "X", zeroline: true, range: [-1, 5] },
+            yaxis: {
+              title: "Y",
+              zeroline: true,
+              range: [-1, 5],
+              scaleanchor: "x",
+            },
+          },
+          commonConfig,
+        );
+      });
+    </script>
   </body>
 </html>

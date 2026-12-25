@@ -28,6 +28,7 @@
       src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     ></script>
 
+    <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script defer src="../assets/js/theme.js"></script>
 
     <script>
@@ -574,6 +575,28 @@
 
           <div class="math-block">$$\mathbf{y}=W\mathbf{x}+\mathbf{b}$$</div>
 
+          <div
+            class="visualization-box"
+            style="
+              margin: 1.5rem 0;
+              padding: 1rem;
+              border: 1px solid var(--border-color, #d8dee9);
+              border-radius: 12px;
+            "
+          >
+            <h3>تصور التحويل الخطي على المستوى ثنائي الأبعاد</h3>
+            <p>
+              يوضح الرسم كيف تحول المصفوفة الشبكة الأساسية والمتجهات إلى شكل
+              جديد وفق المثال السابق.
+            </p>
+            <div
+              id="matrix-transformation-plot"
+              role="img"
+              aria-label="رسم تفاعلي يوضح تأثير مصفوفة على شبكة ثنائية الأبعاد"
+              style="width: 100%; height: 430px"
+            ></div>
+          </div>
+
           <p>
             حيث \(W\) مصفوفة الأوزان، و\(\mathbf{x}\) متجه المدخلات،
             و\(\mathbf{b}\) متجه الانحياز، و\(\mathbf{y}\) متجه الناتج.
@@ -891,6 +914,28 @@
             </p>
           </div>
 
+          <div
+            class="visualization-box"
+            style="
+              margin: 1.5rem 0;
+              padding: 1rem;
+              border: 1px solid var(--border-color, #d8dee9);
+              border-radius: 12px;
+            "
+          >
+            <h3>تصور المتجهات الذاتية</h3>
+            <p>
+              في هذا المثال، يحافظ كل متجه ذاتي على اتجاهه؛ ويتغير طوله بعامل
+              يساوي القيمة الذاتية المقابلة له.
+            </p>
+            <div
+              id="eigenvectors-plot"
+              role="img"
+              aria-label="رسم تفاعلي للمتجهات الذاتية لمصفوفة قطرية"
+              style="width: 100%; height: 390px"
+            ></div>
+          </div>
+
           <h3>أهمية القيم الذاتية</h3>
 
           <p>
@@ -1115,6 +1160,28 @@
             عنصراً.
           </p>
 
+          <div
+            class="visualization-box"
+            style="
+              margin: 1.5rem 0;
+              padding: 1rem;
+              border: 1px solid var(--border-color, #d8dee9);
+              border-radius: 12px;
+            "
+          >
+            <h3>تصور موتر ثلاثي الأبعاد</h3>
+            <p>
+              يمثل كل موضع نقطةً لعنصر من موتر أبعاده \(2\times2\times3\)، ويظهر
+              الرسم المحاور الثلاثة التي تنظم العناصر.
+            </p>
+            <div
+              id="tensor-3d-plot"
+              role="img"
+              aria-label="تمثيل ثلاثي الأبعاد لعناصر موتر ذي ثلاثة محاور"
+              style="width: 100%; height: 440px"
+            ></div>
+          </div>
+
           <h3>الموترات في التعلم العميق</h3>
 
           <p>
@@ -1222,5 +1289,227 @@
         <p>الفصل الثاني — المصفوفات والموترات</p>
       </div>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const plotConfig = {
+          responsive: true,
+          displaylogo: false,
+          modeBarButtonsToRemove: ["toImage", "lasso2d", "select2d"],
+        };
+
+        function showPlotFallback(elementId) {
+          const element = document.getElementById(elementId);
+          if (element) {
+            element.innerHTML =
+              "<p style='text-align:center;padding:2rem'>تعذر تحميل مكتبة الرسوم التفاعلية. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.</p>";
+          }
+        }
+
+        if (typeof Plotly === "undefined") {
+          [
+            "matrix-transformation-plot",
+            "eigenvectors-plot",
+            "tensor-3d-plot",
+          ].forEach(showPlotFallback);
+          return;
+        }
+
+        // 2D linear transformation: A = [[2, 1], [1, 3]].
+        const matrix = [
+          [2, 1],
+          [1, 3],
+        ];
+        const gridTraces = [];
+        for (let k = -3; k <= 3; k++) {
+          for (const vertical of [true, false]) {
+            const lineX = [],
+              lineY = [],
+              transformedX = [],
+              transformedY = [];
+            for (let t = -2; t <= 2.001; t += 0.1) {
+              const x = vertical ? k : t;
+              const y = vertical ? t : k;
+              lineX.push(x);
+              lineY.push(y);
+              transformedX.push(matrix[0][0] * x + matrix[0][1] * y);
+              transformedY.push(matrix[1][0] * x + matrix[1][1] * y);
+            }
+            gridTraces.push({
+              x: lineX,
+              y: lineY,
+              type: "scatter",
+              mode: "lines",
+              line: { color: "#94a3b8", width: 1 },
+              opacity: 0.55,
+              hoverinfo: "skip",
+              showlegend: false,
+            });
+            gridTraces.push({
+              x: transformedX,
+              y: transformedY,
+              type: "scatter",
+              mode: "lines",
+              line: { color: "#0f766e", width: 1.5 },
+              opacity: 0.75,
+              hoverinfo: "skip",
+              showlegend: false,
+            });
+          }
+        }
+        gridTraces.push(
+          {
+            x: [0, 2],
+            y: [0, 1],
+            type: "scatter",
+            mode: "lines+markers",
+            name: "A e₁ = (2, 1)",
+            line: { color: "#dc2626", width: 4 },
+            marker: { size: 7 },
+          },
+          {
+            x: [0, 1],
+            y: [0, 3],
+            type: "scatter",
+            mode: "lines+markers",
+            name: "A e₂ = (1, 3)",
+            line: { color: "#2563eb", width: 4 },
+            marker: { size: 7 },
+          },
+        );
+        Plotly.newPlot(
+          "matrix-transformation-plot",
+          gridTraces,
+          {
+            margin: { l: 45, r: 20, t: 20, b: 45 },
+            xaxis: {
+              title: "x",
+              zeroline: true,
+              scaleanchor: "y",
+              scaleratio: 1,
+              gridcolor: "#e2e8f0",
+            },
+            yaxis: { title: "y", zeroline: true, gridcolor: "#e2e8f0" },
+            legend: { orientation: "h", y: -0.2 },
+            paper_bgcolor: "rgba(0,0,0,0)",
+            plot_bgcolor: "rgba(0,0,0,0)",
+          },
+          plotConfig,
+        );
+
+        // Eigenvectors of diagonal matrix diag(2, 3).
+        Plotly.newPlot(
+          "eigenvectors-plot",
+          [
+            {
+              x: [0, 1],
+              y: [0, 0],
+              type: "scatter",
+              mode: "lines+markers",
+              name: "v₁ = (1, 0), λ₁ = 2",
+              line: { color: "#dc2626", width: 4 },
+              marker: { size: 8 },
+            },
+            {
+              x: [0, 0],
+              y: [0, 1],
+              type: "scatter",
+              mode: "lines+markers",
+              name: "v₂ = (0, 1), λ₂ = 3",
+              line: { color: "#2563eb", width: 4 },
+              marker: { size: 8 },
+            },
+            {
+              x: [0, 2],
+              y: [0, 0],
+              type: "scatter",
+              mode: "lines+markers",
+              name: "A v₁ = (2, 0)",
+              line: { color: "#f97316", width: 3, dash: "dash" },
+              marker: { size: 7 },
+            },
+            {
+              x: [0, 0],
+              y: [0, 3],
+              type: "scatter",
+              mode: "lines+markers",
+              name: "A v₂ = (0, 3)",
+              line: { color: "#7c3aed", width: 3, dash: "dash" },
+              marker: { size: 7 },
+            },
+          ],
+          {
+            margin: { l: 45, r: 20, t: 20, b: 55 },
+            xaxis: {
+              title: "x",
+              range: [-0.4, 2.5],
+              zeroline: true,
+              scaleanchor: "y",
+              scaleratio: 1,
+              gridcolor: "#e2e8f0",
+            },
+            yaxis: {
+              title: "y",
+              range: [-0.4, 3.5],
+              zeroline: true,
+              gridcolor: "#e2e8f0",
+            },
+            legend: { orientation: "h", y: -0.25 },
+            paper_bgcolor: "rgba(0,0,0,0)",
+            plot_bgcolor: "rgba(0,0,0,0)",
+          },
+          plotConfig,
+        );
+
+        // 3D tensor with shape (2, 2, 3): twelve indexed cells.
+        const tx = [],
+          ty = [],
+          tz = [],
+          labels = [];
+        for (let i = 0; i < 2; i++) {
+          for (let j = 0; j < 2; j++) {
+            for (let k = 0; k < 3; k++) {
+              tx.push(i);
+              ty.push(j);
+              tz.push(k);
+              labels.push("T[" + i + "," + j + "," + k + "]");
+            }
+          }
+        }
+        Plotly.newPlot(
+          "tensor-3d-plot",
+          [
+            {
+              x: tx,
+              y: ty,
+              z: tz,
+              text: labels,
+              type: "scatter3d",
+              mode: "markers+text",
+              textposition: "top center",
+              marker: {
+                size: 9,
+                color: tz,
+                colorscale: "Viridis",
+                opacity: 0.9,
+                colorbar: { title: "المحور الثالث" },
+              },
+              hovertemplate: "%{text}<extra></extra>",
+            },
+          ],
+          {
+            margin: { l: 0, r: 0, t: 20, b: 0 },
+            scene: {
+              xaxis: { title: "المحور الأول (2)", dtick: 1 },
+              yaxis: { title: "المحور الثاني (2)", dtick: 1 },
+              zaxis: { title: "المحور الثالث (3)", dtick: 1 },
+              aspectmode: "cube",
+            },
+            paper_bgcolor: "rgba(0,0,0,0)",
+          },
+          plotConfig,
+        );
+      });
+    </script>
   </body>
 </html>

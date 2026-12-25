@@ -39,6 +39,7 @@
     ></script>
 
     <script defer src="../assets/js/theme.js"></script>
+    <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   </head>
 
   <body>
@@ -150,6 +151,19 @@
         \[ f'(3)=2(3)=6 \]
 
         <p>أي أن معدل التغير اللحظي للدالة عند هذه النقطة يساوي \(6\).</p>
+        <h3>تمثيل الدالة والمشتقة بيانياً</h3>
+        <p>
+          يوضح الرسم منحنى \(f(x)=x^2\) والمماس عند \(x=3\)، حيث يساوي ميل
+          المماس المشتقة \(f'(3)=6\).
+        </p>
+        <div style="width: 100%; min-height: 360px; margin: 1.5rem 0">
+          <div
+            id="derivative-tangent-plot"
+            role="img"
+            aria-label="منحنى الدالة التربيعية والمماس عند x يساوي 3"
+            style="width: 100%; height: 360px"
+          ></div>
+        </div>
       </section>
 
       <!-- 3.2 -->
@@ -293,6 +307,16 @@
         \frac{\partial y}{\partial z} \frac{\partial z}{\partial w} \]
 
         <p>تمثل هذه العلاقة الأساس الرياضي لعملية الانتشار العكسي.</p>
+        <h3>توضيح بصري لقاعدة السلسلة</h3>
+        <p>يعرض الرسم الدالة الداخلية \(u=3x+2\) والدالة المركبة \(y=u^2\).</p>
+        <div style="width: 100%; min-height: 360px; margin: 1.5rem 0">
+          <div
+            id="chain-rule-plot"
+            role="img"
+            aria-label="تمثيل الدالة الداخلية والخارجية في قاعدة السلسلة"
+            style="width: 100%; height: 360px"
+          ></div>
+        </div>
       </section>
 
       <!-- 3.4 -->
@@ -360,6 +384,19 @@
           يشكل المخطط الحسابي أساساً عملياً لفهم كيفية حساب التدرجات في أطر
           التعلم العميق.
         </p>
+        <h3>التدفق الأمامي والعكسي</h3>
+        <p>
+          يوضح المخطط انتقال القيم في التمرير الأمامي، ثم انتقال المشتقات في
+          التمرير العكسي.
+        </p>
+        <div style="width: 100%; min-height: 360px; margin: 1.5rem 0">
+          <div
+            id="computational-flow-plot"
+            role="img"
+            aria-label="مخطط تدفق أمامي وعكسي للعمليات الحسابية"
+            style="width: 100%; height: 360px"
+          ></div>
+        </div>
       </section>
 
       <!-- 3.5 -->
@@ -451,6 +488,19 @@
         \[ w_{\text{new}}=1-0.1(-12) \] \[ \boxed{w_{\text{new}}=2.2} \]
 
         <p>يوضح المثال كيف تؤثر قيمة التدرج في اتجاه تحديث الوزن.</p>
+        <h3>تأثير تحديث الوزن على دالة الخسارة</h3>
+        <p>
+          يعرض الرسم \(L=(wx-y)^2\) عند \(x=2\) و\(y=5\)، مع تحديد الوزن قبل
+          التحديث وبعده وفق المثال.
+        </p>
+        <div style="width: 100%; min-height: 360px; margin: 1.5rem 0">
+          <div
+            id="backprop-loss-plot"
+            role="img"
+            aria-label="منحنى الخسارة بالنسبة إلى الوزن قبل التحديث وبعده"
+            style="width: 100%; height: 360px"
+          ></div>
+        </div>
       </section>
 
       <!-- 3.6 -->
@@ -557,6 +607,19 @@
           يُعد التدرج من المفاهيم الأساسية في خوارزميات Gradient Descent وطرق
           التحسين المستخدمة في تدريب النماذج.
         </p>
+        <h3>سطح الدالة واتجاه التدرج ثلاثي الأبعاد</h3>
+        <p>
+          يمثل السطح الدالة \(f(x,y)=x^2+2y^2\)، ويظهر اتجاه التدرج عند النقطة
+          \((2,1)\). ويكون اتجاه خفض الدالة معاكساً للتدرج.
+        </p>
+        <div style="width: 100%; min-height: 390px; margin: 1.5rem 0">
+          <div
+            id="gradient-surface-plot"
+            role="img"
+            aria-label="سطح ثلاثي الأبعاد للدالة مع اتجاه التدرج"
+            style="width: 100%; height: 390px"
+          ></div>
+        </div>
       </section>
 
       <!-- 3.8 -->
@@ -793,6 +856,19 @@
           حيث تمثل \(f_X(x)\) دالة الكثافة الاحتمالية، ويُحسب التكامل على المجال
           الكامل للمتغير.
         </p>
+        <h3>تمثيل المساحة تحت المنحنى</h3>
+        <p>
+          توضح المنطقة المظللة المساحة تحت \(f(x)=x^2\) من \(x=0\) إلى \(x=2\)،
+          وقيمتها \( rac{8}{3}\).
+        </p>
+        <div style="width: 100%; min-height: 360px; margin: 1.5rem 0">
+          <div
+            id="definite-integral-plot"
+            role="img"
+            aria-label="المساحة تحت منحنى x تربيع من صفر إلى اثنين"
+            style="width: 100%; height: 360px"
+          ></div>
+        </div>
       </section>
 
       <!-- Summary -->
@@ -865,5 +941,209 @@
         <p>رياضيات الذكاء الاصطناعي | الفصل الثالث: التفاضل والتكامل</p>
       </div>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const config = { responsive: true, displaylogo: false };
+        const base = {
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: { family: "Arial, sans-serif" },
+          margin: { l: 55, r: 25, t: 45, b: 55 },
+        };
+        function draw(id, data, layout) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (typeof Plotly === "undefined") {
+            el.textContent =
+              "تعذر تحميل مكتبة الرسوم. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.";
+            return;
+          }
+          Plotly.newPlot(el, data, layout, config);
+        }
+
+        const x = Array.from({ length: 81 }, (_, i) => -2 + i * 0.1);
+        draw(
+          "derivative-tangent-plot",
+          [
+            {
+              x,
+              y: x.map((v) => v * v),
+              mode: "lines",
+              name: "f(x) = x²",
+              line: { width: 3 },
+            },
+            {
+              x,
+              y: x.map((v) => 6 * v - 9),
+              mode: "lines",
+              name: "المماس عند x = 3",
+              line: { dash: "dash", width: 2 },
+            },
+            {
+              x: [3],
+              y: [9],
+              mode: "markers",
+              name: "نقطة التماس",
+              marker: { size: 10 },
+            },
+          ],
+          {
+            ...base,
+            title: "الدالة وميل المماس",
+            xaxis: { title: "x" },
+            yaxis: { title: "f(x)" },
+          },
+        );
+
+        const cx = Array.from({ length: 61 }, (_, i) => -2 + i * 0.1);
+        draw(
+          "chain-rule-plot",
+          [
+            {
+              x: cx,
+              y: cx.map((v) => 3 * v + 2),
+              mode: "lines",
+              name: "u = 3x + 2",
+              line: { width: 3 },
+            },
+            {
+              x: cx,
+              y: cx.map((v) => (3 * v + 2) ** 2),
+              mode: "lines",
+              name: "y = (3x + 2)²",
+              yaxis: "y2",
+              line: { width: 3 },
+            },
+          ],
+          {
+            ...base,
+            title: "الدالة الداخلية والخارجية",
+            xaxis: { title: "x" },
+            yaxis: { title: "u" },
+            yaxis2: { title: "y", overlaying: "y", side: "right" },
+            legend: { orientation: "h", y: -0.25 },
+          },
+        );
+
+        draw(
+          "computational-flow-plot",
+          [
+            {
+              type: "sankey",
+              orientation: "h",
+              node: {
+                pad: 25,
+                thickness: 22,
+                label: ["x", "z = x²", "y = z + 3", "dy/dz = 1", "dz/dx = 2x"],
+                line: { color: "#64748b", width: 0.5 },
+              },
+              link: {
+                source: [0, 1, 2, 3],
+                target: [1, 2, 3, 4],
+                value: [1, 1, 1, 1],
+                label: ["Forward", "Forward", "Backward", "Backward"],
+              },
+            },
+          ],
+          { ...base, title: "مسار القيم والمشتقات", font: { size: 12 } },
+        );
+
+        const weights = Array.from({ length: 101 }, (_, i) => i * 0.05);
+        draw(
+          "backprop-loss-plot",
+          [
+            {
+              x: weights,
+              y: weights.map((w) => (2 * w - 5) ** 2),
+              mode: "lines",
+              name: "L(w) = (2w − 5)²",
+              line: { width: 3 },
+            },
+            {
+              x: [1, 2.2],
+              y: [9, 0.36],
+              mode: "markers+text",
+              text: ["قبل التحديث: w=1", "بعد التحديث: w=2.2"],
+              textposition: "top center",
+              name: "قيم المثال",
+              marker: { size: 10 },
+            },
+          ],
+          {
+            ...base,
+            title: "دالة الخسارة بالنسبة إلى الوزن",
+            xaxis: { title: "الوزن w" },
+            yaxis: { title: "الخسارة L(w)", rangemode: "tozero" },
+          },
+        );
+
+        const axis = Array.from({ length: 31 }, (_, i) => -3 + i * 0.2);
+        const z = axis.map((a) => axis.map((b) => a * a + 2 * b * b));
+        draw(
+          "gradient-surface-plot",
+          [
+            {
+              type: "surface",
+              x: axis,
+              y: axis,
+              z,
+              opacity: 0.88,
+              showscale: false,
+              name: "f(x,y)",
+            },
+            {
+              type: "scatter3d",
+              mode: "lines+markers",
+              x: [2, 2.8],
+              y: [1, 1.8],
+              z: [6, 14.32],
+              line: { width: 7, color: "#d62728" },
+              marker: { size: 4 },
+              name: "اتجاه التدرج",
+            },
+          ],
+          {
+            ...base,
+            title: "سطح الدالة f(x,y) = x² + 2y²",
+            scene: {
+              xaxis: { title: "x" },
+              yaxis: { title: "y" },
+              zaxis: { title: "f(x,y)" },
+              camera: { eye: { x: 1.6, y: 1.6, z: 1.2 } },
+            },
+          },
+        );
+
+        const ix = Array.from({ length: 41 }, (_, i) => i * 0.05);
+        draw(
+          "definite-integral-plot",
+          [
+            {
+              x: ix,
+              y: ix.map((v) => v * v),
+              mode: "lines",
+              name: "f(x) = x²",
+              line: { width: 3 },
+            },
+            {
+              x: [...ix, 2, 0],
+              y: [...ix.map((v) => v * v), 0, 0],
+              type: "scatter",
+              fill: "toself",
+              fillcolor: "rgba(31,119,180,0.22)",
+              line: { width: 0 },
+              name: "المساحة = 8/3",
+            },
+          ],
+          {
+            ...base,
+            title: "التكامل المحدد والمساحة",
+            xaxis: { title: "x", range: [-0.1, 2.2] },
+            yaxis: { title: "f(x)", rangemode: "tozero" },
+          },
+        );
+      });
+    </script>
   </body>
 </html>

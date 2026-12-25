@@ -23,6 +23,8 @@
       onload="renderMathInElement(document.body)"
     ></script>
 
+    <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
     <script defer src="../assets/js/theme.js"></script>
 
     <style>
@@ -35,6 +37,30 @@
         direction: ltr;
         text-align: center;
         unicode-bidi: isolate;
+      }
+
+      .chart-container {
+        width: 100%;
+        min-height: 350px;
+        margin: 24px 0;
+        padding: 12px;
+        background: var(--card-bg, #ffffff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 12px;
+        direction: ltr;
+      }
+
+      .chart-title {
+        margin-top: 28px;
+        margin-bottom: 10px;
+      }
+
+      .chart-fallback {
+        padding: 18px;
+        text-align: center;
+        color: #b45309;
+        background: #fffbeb;
+        border-radius: 8px;
       }
     </style>
   </head>
@@ -66,6 +92,8 @@
           نماذج التعلم الآلي والتعلم العميق.
         </p>
       </section>
+
+      <!-- 7.1 Measurement Scales -->
 
       <section>
         <h2>7.1 مستويات القياس (Measurement Scales)</h2>
@@ -160,7 +188,12 @@
             </tr>
           </tbody>
         </table>
+
+        <h3 class="chart-title">مقارنة مستويات القياس الأربعة</h3>
+        <div id="measurement-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.2 Data Scaling -->
 
       <section>
         <h2>7.2 تحجيم البيانات (Data Scaling)</h2>
@@ -263,7 +296,12 @@
           يجب حساب معاملات التحجيم من بيانات التدريب فقط، ثم تطبيق المعاملات
           نفسها على بيانات التحقق والاختبار لتجنب تسرب المعلومات.
         </p>
+
+        <h3 class="chart-title">Normalization مقابل Standardization</h3>
+        <div id="scaling-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.3 Regression Metrics -->
 
       <section>
         <h2>7.3 مقاييس الانحدار (Regression Metrics)</h2>
@@ -362,7 +400,12 @@
           لا يكون MAPE مناسبًا عندما تحتوي القيم الحقيقية على صفر، كما قد يصبح
           مضللًا عند وجود قيم قريبة جدًا من الصفر.
         </p>
+
+        <h3 class="chart-title">مقارنة أخطاء التنبؤ ومقاييس الانحدار</h3>
+        <div id="regression-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.4 Confusion Matrix -->
 
       <section>
         <h2>7.4 مصفوفة الالتباس (Confusion Matrix)</h2>
@@ -487,7 +530,12 @@
           يكون F1 مفيدًا عندما نحتاج إلى موازنة Precision وRecall، خصوصًا عند
           عدم توازن الفئات.
         </p>
+
+        <h3 class="chart-title">Confusion Matrix - مصفوفة الالتباس</h3>
+        <div id="confusion-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.5 Log Loss -->
 
       <section>
         <h2>7.5 Log Loss و Cross-Entropy</h2>
@@ -545,7 +593,12 @@
           حيث \(C\) عدد الفئات، و\(y_j\) تمثل القيمة الحقيقية للفئة، و\(p_j\)
           احتمال النموذج لها.
         </p>
+
+        <h3 class="chart-title">تأثير الاحتمال المتوقع على Log Loss</h3>
+        <div id="logloss-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.6 KL Divergence -->
 
       <section>
         <h2>7.6 تباعد Kullback-Leibler (KL Divergence)</h2>
@@ -597,7 +650,12 @@
           تعبر القيمة عن مقدار الاختلاف بين التوزيعين وفقًا لاتجاه المقارنة
           المحدد.
         </p>
+
+        <h3 class="chart-title">مقارنة التوزيعين P وQ</h3>
+        <div id="kl-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.7 Perplexity -->
 
       <section>
         <h2>7.7 Perplexity</h2>
@@ -637,7 +695,12 @@
           لا تعني قيمة Perplexity أن النموذج يختار فعليًا من عدد ثابت من
           الكلمات؛ إنها مقياس رياضي لعدم اليقين في التوقع.
         </p>
+
+        <h3 class="chart-title">العلاقة بين Cross-Entropy وPerplexity</h3>
+        <div id="perplexity-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.8 Data Split -->
 
       <section>
         <h2>7.8 تقسيم البيانات (Train / Validation / Test)</h2>
@@ -675,7 +738,12 @@
           هذه نسب توضيحية وليست قاعدة ثابتة؛ فالاختيار يعتمد على حجم البيانات
           وطبيعتها وطريقة التقييم.
         </p>
+
+        <h3 class="chart-title">تقسيم مجموعة البيانات</h3>
+        <div id="split-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.9 Cross Validation -->
 
       <section>
         <h2>7.9 التحقق المتقاطع (Cross-Validation)</h2>
@@ -719,7 +787,12 @@
           مثلًا تحتاج إلى تقسيم يحافظ على ترتيب الزمن، بدل توزيع الملاحظات
           عشوائيًا.
         </p>
+
+        <h3 class="chart-title">مراحل K-Fold Cross-Validation</h3>
+        <div id="cross-validation-chart" class="chart-container"></div>
       </section>
+
+      <!-- 7.10 Data Leakage -->
 
       <section>
         <h2>7.10 تسرب البيانات (Data Leakage)</h2>
@@ -768,7 +841,14 @@
           سلامة التقييم تعتمد على فصل البيانات والإجراءات بصورة صحيحة، وليس على
           اختيار مقياس أداء جيد فقط.
         </p>
+
+        <h3 class="chart-title">
+          مقارنة مسار المعالجة الصحيح ومسار تسرب البيانات
+        </h3>
+        <div id="leakage-chart" class="chart-container"></div>
       </section>
+
+      <!-- Chapter Summary -->
 
       <section class="chapter-summary">
         <h2>ملخص الفصل</h2>
@@ -809,5 +889,519 @@
         <p>AI Mathematics Book | Chapter 07</p>
       </div>
     </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof Plotly === "undefined") {
+          document.querySelectorAll(".chart-container").forEach(function (el) {
+            el.innerHTML =
+              '<div class="chart-fallback">تعذر تحميل مكتبة Plotly.js. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.</div>';
+          });
+          return;
+        }
+
+        const baseLayout = {
+          autosize: true,
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "rgba(0,0,0,0)",
+          font: {
+            family: "Arial, sans-serif",
+            size: 13,
+          },
+          margin: {
+            l: 55,
+            r: 30,
+            t: 55,
+            b: 65,
+          },
+          hovermode: "closest",
+        };
+
+        const config = {
+          responsive: true,
+          displayModeBar: false,
+        };
+
+        function drawChart(id, data, layout) {
+          const element = document.getElementById(id);
+
+          if (!element) return;
+
+          Plotly.newPlot(
+            element,
+            data,
+            {
+              ...baseLayout,
+              ...layout,
+            },
+            config,
+          ).catch(function () {
+            element.innerHTML =
+              '<div class="chart-fallback">تعذر إنشاء الرسم البياني.</div>';
+          });
+        }
+
+        function makeRange(start, end, step) {
+          const values = [];
+
+          for (let value = start; value <= end + 0.00001; value += step) {
+            values.push(Number(value.toFixed(4)));
+          }
+
+          return values;
+        }
+
+        // 7.1 Measurement Scales.
+        // The chart compares the properties of the four measurement scales.
+
+        drawChart(
+          "measurement-chart",
+          [
+            {
+              type: "bar",
+              name: "Ordering",
+              x: ["Nominal", "Ordinal", "Interval", "Ratio"],
+              y: [0, 1, 1, 1],
+            },
+            {
+              type: "bar",
+              name: "Equal Intervals",
+              x: ["Nominal", "Ordinal", "Interval", "Ratio"],
+              y: [0, 0, 1, 1],
+            },
+            {
+              type: "bar",
+              name: "True Zero",
+              x: ["Nominal", "Ordinal", "Interval", "Ratio"],
+              y: [0, 0, 0, 1],
+            },
+          ],
+          {
+            title: "Properties of Measurement Scales",
+            barmode: "group",
+            xaxis: {
+              title: "Measurement Scale",
+            },
+            yaxis: {
+              title: "Property",
+              tickvals: [0, 1],
+              ticktext: ["No", "Yes"],
+              range: [0, 1.2],
+            },
+          },
+        );
+
+        // 7.2 Scaling.
+        // Illustrative values are transformed using the chapter examples.
+
+        const originalValues = [10, 20, 30, 40, 50];
+
+        const normalizedValues = originalValues.map(function (x) {
+          return (x - 10) / (50 - 10);
+        });
+
+        const standardizedValues = originalValues.map(function (x) {
+          return (x - 30) / 14.1421356237;
+        });
+
+        drawChart(
+          "scaling-chart",
+          [
+            {
+              x: originalValues,
+              y: normalizedValues,
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Min-Max Normalization",
+            },
+            {
+              x: originalValues,
+              y: standardizedValues,
+              type: "scatter",
+              mode: "lines+markers",
+              name: "Standardization",
+            },
+          ],
+          {
+            title: "Normalization vs Standardization",
+            xaxis: {
+              title: "Original Value",
+            },
+            yaxis: {
+              title: "Transformed Value",
+            },
+          },
+        );
+
+        // 7.3 Regression Metrics.
+        // Original targets and predictions from the chapter.
+
+        const actual = [3, -0.5, 2, 7];
+        const predicted = [2.5, 0, 2, 8];
+
+        const absoluteErrors = actual.map(function (value, index) {
+          return Math.abs(value - predicted[index]);
+        });
+
+        const squaredErrors = actual.map(function (value, index) {
+          return Math.pow(value - predicted[index], 2);
+        });
+
+        drawChart(
+          "regression-chart",
+          [
+            {
+              type: "bar",
+              x: ["Sample 1", "Sample 2", "Sample 3", "Sample 4"],
+              y: actual,
+              name: "Actual Values",
+            },
+            {
+              type: "bar",
+              x: ["Sample 1", "Sample 2", "Sample 3", "Sample 4"],
+              y: predicted,
+              name: "Predicted Values",
+            },
+          ],
+          {
+            title: "Actual vs Predicted Values",
+            barmode: "group",
+            xaxis: {
+              title: "Samples",
+            },
+            yaxis: {
+              title: "Value",
+            },
+            annotations: [
+              {
+                x: 0.5,
+                y: 1.15,
+                xref: "paper",
+                yref: "paper",
+                text: "MAE = 0.5 | MSE = 0.375 | RMSE ≈ 0.6124",
+                showarrow: false,
+                font: {
+                  size: 12,
+                },
+              },
+            ],
+          },
+        );
+
+        // 7.4 Confusion Matrix.
+        // Rows: Actual classes. Columns: Predicted classes.
+
+        drawChart(
+          "confusion-chart",
+          [
+            {
+              z: [
+                [40, 10],
+                [5, 45],
+              ],
+              x: ["Predicted Positive", "Predicted Negative"],
+              y: ["Actual Positive", "Actual Negative"],
+              type: "heatmap",
+              colorscale: "Blues",
+              showscale: true,
+              text: [
+                ["TP = 40", "FN = 10"],
+                ["FP = 5", "TN = 45"],
+              ],
+              texttemplate: "%{text}",
+              textfont: {
+                size: 16,
+              },
+            },
+          ],
+          {
+            title: "Confusion Matrix",
+            xaxis: {
+              title: "Predicted Class",
+            },
+            yaxis: {
+              title: "Actual Class",
+              autorange: "reversed",
+            },
+            annotations: [
+              {
+                x: 0.5,
+                y: 1.16,
+                xref: "paper",
+                yref: "paper",
+                text: "Accuracy = 85% | Precision ≈ 88.89% | Recall = 80%",
+                showarrow: false,
+                font: {
+                  size: 11,
+                },
+              },
+            ],
+          },
+        );
+
+        // 7.5 Binary Log Loss for a positive actual label (y = 1).
+
+        const probabilityValues = makeRange(0.01, 0.99, 0.01);
+
+        const positiveLogLoss = probabilityValues.map(function (p) {
+          return -Math.log(p);
+        });
+
+        drawChart(
+          "logloss-chart",
+          [
+            {
+              x: probabilityValues,
+              y: positiveLogLoss,
+              type: "scatter",
+              mode: "lines",
+              name: "Log Loss when y = 1",
+            },
+            {
+              x: [0.1, 0.9],
+              y: [-Math.log(0.1), -Math.log(0.9)],
+              type: "scatter",
+              mode: "markers+text",
+              text: ["2.3026", "0.1053"],
+              textposition: "top center",
+              marker: {
+                size: 10,
+              },
+              name: "Chapter Examples",
+            },
+          ],
+          {
+            title: "Binary Log Loss for a Positive Class",
+            xaxis: {
+              title: "Predicted Probability p",
+              range: [0, 1],
+            },
+            yaxis: {
+              title: "Log Loss",
+              rangemode: "tozero",
+            },
+          },
+        );
+
+        // 7.6 KL Divergence.
+        // Original distributions P and Q from the chapter.
+
+        drawChart(
+          "kl-chart",
+          [
+            {
+              type: "bar",
+              x: ["Category 1", "Category 2"],
+              y: [0.5, 0.5],
+              name: "P Distribution",
+            },
+            {
+              type: "bar",
+              x: ["Category 1", "Category 2"],
+              y: [0.9, 0.1],
+              name: "Q Distribution",
+            },
+          ],
+          {
+            title: "P and Q Probability Distributions",
+            barmode: "group",
+            xaxis: {
+              title: "Category",
+            },
+            yaxis: {
+              title: "Probability",
+              range: [0, 1],
+            },
+            annotations: [
+              {
+                x: 0.5,
+                y: 1.15,
+                xref: "paper",
+                yref: "paper",
+                text: "D KL (P || Q) ≈ 0.5108",
+                showarrow: false,
+              },
+            ],
+          },
+        );
+
+        // 7.7 Perplexity.
+        // Perplexity = exp(H), using natural logarithms.
+
+        const entropyValues = makeRange(0, 3, 0.1);
+
+        const perplexityValues = entropyValues.map(function (h) {
+          return Math.exp(h);
+        });
+
+        drawChart(
+          "perplexity-chart",
+          [
+            {
+              x: entropyValues,
+              y: perplexityValues,
+              type: "scatter",
+              mode: "lines",
+              name: "Perplexity = exp(H)",
+            },
+            {
+              x: [2],
+              y: [Math.exp(2)],
+              type: "scatter",
+              mode: "markers+text",
+              text: ["H = 2, PP ≈ 7.39"],
+              textposition: "top center",
+              marker: {
+                size: 11,
+              },
+              name: "Chapter Example",
+            },
+          ],
+          {
+            title: "Cross-Entropy and Perplexity",
+            xaxis: {
+              title: "Cross-Entropy (H)",
+            },
+            yaxis: {
+              title: "Perplexity",
+              rangemode: "tozero",
+            },
+          },
+        );
+
+        // 7.8 Dataset split.
+        // Original example: 70% / 15% / 15%.
+
+        drawChart(
+          "split-chart",
+          [
+            {
+              type: "pie",
+              labels: ["Training", "Validation", "Test"],
+              values: [70, 15, 15],
+              hole: 0.42,
+              textinfo: "label+percent",
+              hovertemplate: "%{label}: %{value}%<extra></extra>",
+            },
+          ],
+          {
+            title: "Train / Validation / Test Split",
+            showlegend: true,
+          },
+        );
+
+        // 7.9 Five-Fold Cross Validation.
+        // Original scores from the chapter.
+
+        const foldScores = [0.82, 0.85, 0.8, 0.87, 0.86];
+        const meanScore = 0.84;
+
+        drawChart(
+          "cross-validation-chart",
+          [
+            {
+              type: "bar",
+              x: ["Fold 1", "Fold 2", "Fold 3", "Fold 4", "Fold 5"],
+              y: foldScores,
+              text: foldScores.map(function (score) {
+                return score.toFixed(2);
+              }),
+              textposition: "outside",
+              name: "Fold Scores",
+            },
+            {
+              type: "scatter",
+              x: ["Fold 1", "Fold 2", "Fold 3", "Fold 4", "Fold 5"],
+              y: [meanScore, meanScore, meanScore, meanScore, meanScore],
+              mode: "lines",
+              name: "Mean Score = 0.84",
+              line: {
+                dash: "dash",
+                width: 2,
+              },
+            },
+          ],
+          {
+            title: "5-Fold Cross Validation Scores",
+            xaxis: {
+              title: "Validation Fold",
+            },
+            yaxis: {
+              title: "Score",
+              range: [0.7, 1],
+            },
+          },
+        );
+
+        // 7.10 Data Leakage.
+        // Conceptual diagram comparing correct and incorrect workflows.
+
+        drawChart(
+          "leakage-chart",
+          [
+            {
+              type: "scatter",
+              mode: "markers+text",
+              x: [1, 2, 3, 4],
+              y: [2, 2, 2, 2],
+              text: ["Split Data", "Fit on Train", "Transform", "Evaluate"],
+              textposition: "bottom center",
+              marker: {
+                size: 22,
+                symbol: "circle",
+              },
+              name: "Correct Workflow",
+            },
+            {
+              type: "scatter",
+              mode: "markers+text",
+              x: [1, 2, 3, 4],
+              y: [0, 0, 0, 0],
+              text: ["Full Dataset", "Fit Scaler", "Split Data", "Evaluate"],
+              textposition: "bottom center",
+              marker: {
+                size: 22,
+                symbol: "x",
+              },
+              name: "Leakage Workflow",
+            },
+          ],
+          {
+            title: "Correct Workflow vs Data Leakage",
+            xaxis: {
+              title: "Workflow Steps",
+              tickvals: [1, 2, 3, 4],
+              ticktext: ["Step 1", "Step 2", "Step 3", "Step 4"],
+              range: [0.5, 4.5],
+            },
+            yaxis: {
+              visible: false,
+              range: [-0.7, 2.7],
+            },
+            showlegend: true,
+            annotations: [
+              {
+                x: 0.5,
+                y: 2,
+                xref: "x",
+                yref: "y",
+                text: "Correct",
+                showarrow: false,
+                xanchor: "right",
+              },
+              {
+                x: 0.5,
+                y: 0,
+                xref: "x",
+                yref: "y",
+                text: "Leakage",
+                showarrow: false,
+                xanchor: "right",
+              },
+            ],
+          },
+        );
+      });
+    </script>
   </body>
 </html>
